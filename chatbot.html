@@ -1,0 +1,669 @@
+<!-- Declara que el documento utiliza HTML5. -->
+<!DOCTYPE html>
+<!-- Abre el documento HTML y establece el idioma español. -->
+<html lang="es">
+<!-- Abre la sección de configuración del documento. -->
+<head>
+    <!-- Define metadatos de la página, como la codificación y la adaptación a pantallas. -->
+    <meta charset="UTF-8">
+    <!-- Define metadatos de la página, como la codificación y la adaptación a pantallas. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Define el título que aparece en la pestaña del navegador. -->
+    <title>Chatbot | EducSex</title>
+    <!-- Enlaza la hoja de estilos externa estilos.css; esta etiqueta no necesita cierre. -->
+    <link rel="stylesheet" href="estilos.css">
+    <!-- Abre los estilos CSS incluidos en este archivo. -->
+    <style>
+        /* Comentario CSS que explica los estilos. */
+        /* Estilos limitados al chatbot para no mover el encabezado ni el menú */
+        /* La propiedad CSS .chat-seccion { width establece el valor 100%. */
+        .chat-seccion { width: 100%; padding: 30px 16px; }
+        /* Abre una regla CSS para el selector .chat-container. */
+        .chat-container {
+            /* La propiedad CSS width establece el valor 520px. */
+            width: 520px; max-width: 100%; margin: 0 auto;
+            /* La propiedad CSS background establece el valor #fff. */
+            background: #fff; border-radius: 16px; overflow: hidden;
+            /* La propiedad CSS box-shadow establece el valor 0 5px 20px rgba(0,0,0,.12). */
+            box-shadow: 0 5px 20px rgba(0,0,0,.12);
+            /* La propiedad CSS display establece el valor flex. */
+            display: flex; flex-direction: column; position: relative;
+        /* Cierra la regla CSS abierta anteriormente. */
+        }
+        /* La propiedad CSS .chatbot-cabecera { background establece el valor #075985. */
+        .chatbot-cabecera { background: #075985; color: #fff; padding: 18px; text-align: center; }
+        /* La propiedad CSS .chatbot-cabecera h2 { margin establece el valor 0 0 7px. */
+        .chatbot-cabecera h2 { margin: 0 0 7px; font-size: 21px; color: #fff; }
+        /* La propiedad CSS .chatbot-cabecera p { margin establece el valor 0. */
+        .chatbot-cabecera p { margin: 0; font-size: 14px; }
+        /* Abre una regla CSS para el selector .chat-messages. */
+        .chat-messages {
+            /* La propiedad CSS height establece el valor 300px. */
+            height: 300px; padding: 15px; overflow-y: auto;
+            /* La propiedad CSS display establece el valor flex. */
+            display: flex; flex-direction: column; gap: 10px; background: #fff;
+        /* Cierra la regla CSS abierta anteriormente. */
+        }
+        /* La propiedad CSS .chat-message { padding establece el valor 11px 13px. */
+        .chat-message { padding: 11px 13px; border-radius: 12px; max-width: 92%; line-height: 1.5; overflow-wrap: anywhere; }
+        /* La propiedad CSS .chat-bot-message { background establece el valor #e0f2fe. */
+        .chat-bot-message { background: #e0f2fe; color: #164e63; align-self: flex-start; }
+        /* La propiedad CSS .chat-user-message { background establece el valor #075985. */
+        .chat-user-message { background: #075985; color: #fff; align-self: flex-end; }
+        /* La propiedad CSS .opciones-titulo { padding establece el valor 12px 15px 4px. */
+        .opciones-titulo { padding: 12px 15px 4px; font-weight: bold; color: #075985; background: #f8fafc; }
+        /* Abre una regla CSS para el selector .chat-options. */
+        .chat-options {
+            /* La propiedad CSS padding establece el valor 12px. */
+            padding: 12px; background: #f8fafc; border-top: 1px solid #dbeafe;
+            /* La propiedad CSS display establece el valor flex. */
+            display: flex; flex-direction: column; gap: 7px; max-height: 280px; overflow-y: auto;
+        /* Cierra la regla CSS abierta anteriormente. */
+        }
+        /* Abre una regla CSS para el selector .option-btn. */
+        .option-btn {
+            /* La propiedad CSS display establece el valor block. */
+            display: block; width: 100%; flex-shrink: 0; padding: 11px;
+            /* La propiedad CSS border establece el valor 1px solid #0284c7. */
+            border: 1px solid #0284c7; border-radius: 9px; background: #fff;
+            /* La propiedad CSS color establece el valor #075985. */
+            color: #075985; cursor: pointer; text-align: left; font-size: 14px;
+            /* La propiedad CSS line-height establece el valor 1.4. */
+            line-height: 1.4; white-space: normal; overflow-wrap: anywhere;
+        /* Cierra la regla CSS abierta anteriormente. */
+        }
+        /* La propiedad CSS .option-btn establece el valor hover, .option-btn:focus { background: #075985. */
+        .option-btn:hover, .option-btn:focus { background: #075985; color: #fff; }
+        /* La propiedad CSS .chatbot-pie { padding establece el valor 13px. */
+        .chatbot-pie { padding: 13px; text-align: center; color: #fff; background: #075985; font-size: 12px; line-height: 1.7; }
+        /* @media inicia estilos adaptables que se aplican cuando se cumple la condición de pantalla. */
+        @media (max-width: 600px) {
+            /* La propiedad CSS .chat-seccion { padding establece el valor 18px 10px. */
+            .chat-seccion { padding: 18px 10px; }
+            /* La propiedad CSS .chat-messages { height establece el valor 280px. */
+            .chat-messages { height: 280px; }
+            /* La propiedad CSS .chat-options { max-height establece el valor 250px. */
+            .chat-options { max-height: 250px; }
+            /* La propiedad CSS .chatbot-cabecera h2 { font-size establece el valor 18px. */
+            .chatbot-cabecera h2 { font-size: 18px; }
+        /* Cierra la regla CSS abierta anteriormente. */
+        }
+    /* Cierra la sección de estilos CSS. */
+    </style>
+<!-- Cierra la etiqueta head. -->
+</head>
+<!-- Abre el cuerpo del documento, donde se coloca el contenido visible. -->
+<body>
+    <!-- Abre la sección de configuración del documento. -->
+    <header class="encabezado">
+        <!-- Abre un contenedor genérico para agrupar y organizar contenido. -->
+        <div class="identidad">
+            <!-- Abre un contenedor genérico para agrupar y organizar contenido. -->
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold"
+   href="inicio.html">
+
+    <img src="logo.png"
+         
+         class="logo-circular">
+
+    
+
+</a>
+            <!-- Abre un contenedor genérico para agrupar y organizar contenido. -->
+            <div class="institucion">
+                <!-- Abre un encabezado principal. -->
+                <h1>Asistente EducSex</h1>
+                <!-- Abre un párrafo. -->
+                <p>EducSex Plantel Villa Victoria  | Grupo 503</p>
+                <!-- Abre un párrafo. -->
+                <p>Orientación informativa para adolescentes</p>
+            <!-- Cierra la etiqueta div. -->
+            </div>
+        <!-- Cierra la etiqueta div. -->
+        </div>
+    <!-- Cierra la etiqueta header. -->
+    </header>
+
+    <!-- Abre la barra de navegación que contiene enlaces a otras páginas. -->
+    <nav class="navegacion">
+        <!-- Abre un enlace; href indica el destino y el texto interior es el enlace visible. -->
+        <a href="inicio.html">Inicio</a>
+        <!-- Abre un enlace; href indica el destino y el texto interior es el enlace visible. -->
+        <a href="menu.html">¿Qué es?</a>
+        <!-- Abre un enlace; href indica el destino y el texto interior es el enlace visible. -->
+        <a href="metodos.html">Métodos Anticonseptivos</a>
+        <!-- Abre un enlace; href indica el destino y el texto interior es el enlace visible. -->
+        <a href="campana.html">Campaña</a>
+        <!-- Abre un enlace; href indica el destino y el texto interior es el enlace visible. -->
+        <a href="galeria.html">Galería</a>
+        <!-- Abre un enlace; href indica el destino y el texto interior es el enlace visible. -->
+        <a href="chatbot.html">Chatbot</a>
+        <!-- Abre un enlace; href indica el destino y el texto interior es el enlace visible. -->
+        <a href="test.html">Cuestionario</a>
+    <!-- Cierra la etiqueta nav. -->
+    </nav>
+
+    <!-- Abre el contenido principal de la página. -->
+    <main class="chat-seccion">
+        <!-- Abre una sección que agrupa contenido relacionado. -->
+        <section class="chat-container">
+            <!-- Abre un contenedor genérico para agrupar y organizar contenido. -->
+            <div class="chatbot-cabecera">
+                <!-- Abre un encabezado de segundo nivel. -->
+                <h2>Bot Asistente sobre el Embarazo Adolescente 🤖</h2>
+                <!-- Abre un párrafo. -->
+                <p>Selecciona una pregunta para conocer su respuesta.</p>
+            <!-- Cierra la etiqueta div. -->
+            </div>
+            <!-- Abre un contenedor genérico para agrupar y organizar contenido. -->
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+                <!-- Abre un contenedor genérico para agrupar y organizar contenido. -->
+                <div class="chat-message chat-bot-message">
+                    <!-- Texto que se mostrará en la página dentro del elemento correspondiente. -->
+                    ¡Hola! Soy tu asistente educativo sobre el embarazo adolescente.
+                    <!-- Texto que se mostrará en la página dentro del elemento correspondiente. -->
+                    Selecciona cualquiera de las 50 preguntas para conocer su respuesta.
+                <!-- Cierra la etiqueta div. -->
+                </div>
+            <!-- Cierra la etiqueta div. -->
+            </div>
+            <!-- Abre un contenedor genérico para agrupar y organizar contenido. -->
+            <div class="opciones-titulo">50 preguntas sobre el embarazo adolescente</div>
+            <!-- Abre un contenedor genérico para agrupar y organizar contenido. -->
+            <div class="chat-options" id="chatOptions"></div>
+            <!-- Abre un contenedor genérico para agrupar y organizar contenido. -->
+            <div class="chatbot-pie">
+                <!-- Texto que se mostrará en la página dentro del elemento correspondiente. -->
+                EducSex Villa Victoria | Grupo 503<br>
+                <!-- Texto que se mostrará en la página dentro del elemento correspondiente. -->
+                Información educativa; no sustituye la orientación profesional.
+            <!-- Cierra la etiqueta div. -->
+            </div>
+        <!-- Cierra la etiqueta section. -->
+        </section>
+    <!-- Cierra la etiqueta main. -->
+    </main>
+
+    <!-- Abre el pie de página. -->
+    <footer class="pie">
+        <!-- Abre un párrafo. -->
+        <p>EducSex Villa Victoria | Grupo 503</p>
+    <!-- Cierra la etiqueta footer. -->
+    </footer>
+
+    <!-- Abre el código JavaScript que hace funcionar el chatbot. -->
+    <script>
+        // Declara el arreglo preguntas, que contiene las 50 preguntas y sus respuestas.
+        const preguntas = [
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es el embarazo adolescente?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es un embarazo que ocurre durante la adolescencia, etapa que comprende de los 10 a los 19 años según la OMS. Requiere información, atención médica y redes de apoyo."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Cuáles son las causas del embarazo adolescente?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Pueden intervenir diversos factores, como falta de información, barreras para acceder a anticonceptivos, presión de pareja, violencia y dificultades sociales. Cada situación es diferente."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Cómo se puede prevenir un embarazo adolescente?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Mediante educación sexual integral, acceso a anticonceptivos, uso correcto del preservativo, orientación profesional y decisiones libres de presión."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué riesgos puede tener un embarazo adolescente?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Puede existir mayor riesgo de ciertas complicaciones durante el embarazo y el parto. La atención prenatal oportuna ayuda a vigilar la salud de la persona embarazada y del bebé."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué métodos anticonceptivos existen?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Existen preservativos, píldoras, implantes, inyecciones, parches, anillos vaginales y dispositivos intrauterinos, entre otros. El personal de salud puede explicar sus beneficios y limitaciones."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es la educación sexual?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es un proceso educativo que brinda información sobre el cuerpo, la pubertad, la reproducción, las relaciones respetuosas, el consentimiento, la anticoncepción y la prevención de infecciones."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Dónde puede recibir orientación un adolescente?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Puede acudir a un centro de salud, una clínica que atienda adolescentes, personal médico, orientación escolar o una persona adulta de confianza."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué importancia tiene el apoyo familiar?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "El apoyo familiar puede ofrecer escucha, acompañamiento emocional, ayuda para acceder a servicios médicos y respaldo para continuar los estudios."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué hacer si sospecho que estoy embarazada?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Puedes realizar una prueba de embarazo siguiendo sus instrucciones y acudir a un centro de salud para confirmar el resultado y recibir orientación respetuosa."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Cómo puede afectar el embarazo adolescente los estudios?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Puede presentar desafíos para asistir a clases o continuar los estudios debido a nuevas responsabilidades y dificultades económicas. El apoyo familiar y escolar puede ayudar a mantener la educación."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿A qué edad puede ocurrir un embarazo?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Un embarazo puede ocurrir después de comenzar la ovulación y existir contacto sexual con posibilidad de fecundación. Si hay dudas, es importante buscar orientación de personal de salud."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Puede ocurrir un embarazo en la primera relación sexual?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Sí. Puede ocurrir desde la primera relación sexual con posibilidad de fecundación si no se utiliza anticoncepción eficaz."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es la fecundación?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es el proceso en el que un espermatozoide se une a un óvulo. Es uno de los pasos iniciales que pueden dar lugar a un embarazo."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es la ovulación?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es la liberación de un óvulo desde un ovario. El momento puede variar entre personas y entre ciclos menstruales."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es la menstruación?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es el sangrado que ocurre como parte del ciclo menstrual cuando no se establece un embarazo. Los ciclos pueden variar, especialmente durante la adolescencia."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿La menstruación irregular evita un embarazo?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "No. Tener ciclos irregulares no impide que ocurra un embarazo. Si se necesita prevenirlo, conviene consultar sobre métodos anticonceptivos."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué señales pueden indicar un embarazo?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Puede haber retraso menstrual, náuseas, cansancio o sensibilidad en los senos, pero estos síntomas también pueden tener otras causas. Una prueba y una consulta médica ayudan a aclarar la situación."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Cómo funciona una prueba de embarazo?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "La mayoría de las pruebas detecta la hormona hCG en la orina o en la sangre. Es importante seguir las instrucciones y consultar si el resultado no es claro."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué debo hacer si la prueba sale positiva?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Busca atención en un centro de salud para confirmar el embarazo, conocer las opciones disponibles y recibir información sobre los siguientes pasos y los cuidados necesarios."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es la atención prenatal?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es el seguimiento médico durante el embarazo. Permite revisar la salud, detectar posibles complicaciones, recibir recomendaciones y planear los cuidados necesarios."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Por qué es importante acudir al médico durante el embarazo?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Las consultas permiten vigilar la salud de la persona embarazada y del bebé, realizar evaluaciones y atender posibles problemas oportunamente."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es un embarazo no planeado?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es un embarazo que ocurre cuando no se tenía previsto en ese momento. Recibir información y apoyo permite conocer opciones y tomar decisiones informadas."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es un método anticonceptivo de barrera?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es un método que impide físicamente el paso de los espermatozoides. El preservativo es un ejemplo y también ayuda a reducir el riesgo de muchas infecciones de transmisión sexual."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué beneficios tiene el preservativo?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Cuando se utiliza correctamente, ayuda a prevenir embarazos y reduce el riesgo de muchas infecciones de transmisión sexual."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Las píldoras anticonceptivas protegen contra las ITS?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "No. Las píldoras ayudan a prevenir embarazos, pero no protegen contra las infecciones de transmisión sexual. El preservativo ayuda a reducir el riesgo de muchas de ellas."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es el implante anticonceptivo?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es un pequeño dispositivo que se coloca debajo de la piel del brazo por personal capacitado. Libera una hormona que ayuda a prevenir el embarazo."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es el DIU?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "El dispositivo intrauterino es un método anticonceptivo que coloca personal capacitado dentro del útero. Existen tipos hormonales y de cobre."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es la inyección anticonceptiva?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es un método hormonal que se aplica siguiendo el intervalo indicado para el producto. Un profesional puede explicar sus posibles efectos y su uso."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es la anticoncepción de emergencia?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es un recurso para reducir la posibilidad de embarazo después de una relación sexual sin protección o de un fallo anticonceptivo. Debe utilizarse lo antes posible según las indicaciones del producto y la orientación sanitaria."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿La anticoncepción de emergencia interrumpe un embarazo establecido?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "No. La anticoncepción de emergencia busca prevenir que ocurra un embarazo; no interrumpe un embarazo ya establecido."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué son las infecciones de transmisión sexual?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Son infecciones que pueden transmitirse principalmente mediante contacto sexual. Algunas no presentan síntomas, por lo que la prevención, las pruebas y la atención médica son importantes."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es el consentimiento?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es una decisión libre, informada y voluntaria. Nadie debe ser presionado u obligado a participar en una actividad sexual."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué hago si mi pareja me presiona para tener relaciones?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Tienes derecho a decir que no y establecer límites. Si sientes presión o inseguridad, busca apoyo de una persona adulta de confianza, un orientador o un profesional."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es la violencia sexual?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es cualquier conducta sexual impuesta sin consentimiento. Si tú o alguien que conoces está en esta situación, busca ayuda de una persona de confianza y de los servicios profesionales correspondientes."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Cómo puedo hablar con mi familia sobre sexualidad?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Puedes elegir un momento tranquilo, explicar tus dudas con claridad y pedir información sin miedo a ser juzgado. Si no te sientes seguro, busca otro adulto de confianza o personal de salud."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Por qué es importante la comunicación en pareja?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Permite expresar límites, hablar sobre prevención, respetar las decisiones de cada persona y buscar información confiable sin presión."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué consecuencias sociales puede tener el embarazo adolescente?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Puede traer cambios en las responsabilidades, la economía familiar y los planes educativos. El apoyo, el respeto y el acceso a servicios ayudan a afrontar estos desafíos."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿El embarazo adolescente impide continuar estudiando?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "No necesariamente. Aunque puede presentar dificultades, el acompañamiento familiar, escolar y comunitario puede facilitar la continuidad educativa."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Cómo puede ayudar la escuela a prevenir embarazos?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Puede proporcionar educación sexual basada en información confiable, promover el respeto y el consentimiento, orientar hacia servicios de salud y apoyar a estudiantes sin discriminación."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué papel tienen los amigos en la prevención?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Pueden ofrecer apoyo, escuchar sin juzgar y compartir información confiable. No deben presionar a nadie ni sustituir la orientación profesional."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué mitos existen sobre el embarazo adolescente?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Un mito común es que no puede ocurrir un embarazo en la primera relación sexual. En realidad, sí puede ocurrir. Es importante verificar la información con fuentes sanitarias confiables."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Se puede confiar en toda la información de internet?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "No. Conviene consultar fuentes oficiales de salud y verificar quién publica la información, qué evidencia presenta y cuándo fue actualizada."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué hábitos ayudan durante un embarazo?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "La atención prenatal, la alimentación adecuada, evitar alcohol, tabaco y otras sustancias perjudiciales, y seguir las recomendaciones del personal de salud contribuyen al cuidado durante el embarazo."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Por qué es importante la alimentación durante el embarazo?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Una alimentación variada y suficiente ayuda a cubrir las necesidades nutricionales. El personal de salud puede orientar sobre nutrición y suplementos apropiados."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es el parto prematuro?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Es el nacimiento que ocurre antes de completar las 37 semanas de embarazo. Requiere atención médica, ya que puede asociarse con mayores necesidades de cuidado del recién nacido."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué es el bajo peso al nacer?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Se considera bajo peso al nacer cuando el bebé pesa menos de 2,500 gramos al nacimiento. El seguimiento prenatal ayuda a vigilar el crecimiento y la salud."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué apoyo emocional puede necesitar una adolescente embarazada?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Puede necesitar escucha sin juicios, acompañamiento familiar o de confianza y orientación psicológica si experimenta preocupación, tristeza o estrés."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Dónde buscar ayuda en Villa Victoria?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Puedes consultar la sección Campaña de EducSex para encontrar enlaces de búsqueda de centros de salud en Villa Victoria, Estado de México. Confirma directamente los horarios y servicios antes de acudir."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Qué derechos tiene una adolescente que busca atención médica?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Tiene derecho a recibir un trato digno, respetuoso y sin discriminación. Las reglas de consentimiento y confidencialidad pueden depender de la atención y la legislación aplicable; pregunta al personal de salud cómo se protege tu información."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Cómo apoyar a una amiga que está embarazada?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Escúchala sin juzgar, respeta sus decisiones, evita difundir información privada y anímala a buscar atención médica y apoyo de personas de confianza."
+            // Cierra el objeto actual; la coma separa el siguiente objeto.
+            },
+            // Abre un objeto que agrupa una pregunta y su respuesta.
+            {
+                // Define el texto de una pregunta que se mostrará como opción.
+                pregunta: "¿Cuál es el mensaje principal de EducSex?",
+                // Define la respuesta que el chatbot mostrará para esta pregunta.
+                respuesta: "Tu salud y tu futuro importan. Busca información confiable, respeta tus límites, conoce las opciones de prevención y acude a profesionales de salud cuando tengas dudas."
+            // Cierra el bloque de código abierto anteriormente.
+            }
+        // Cierra el arreglo de preguntas y respuestas.
+        ];
+
+        // Obtiene el área HTML donde aparecerán los mensajes del chat.
+        const chatMessages = document.getElementById("chatMessages");
+        // Obtiene el contenedor donde JavaScript insertará los botones de preguntas.
+        const chatOptions = document.getElementById("chatOptions");
+
+        // Recorre las preguntas; item representa la actual e indice indica su posición.
+        preguntas.forEach(function(item, indice) {
+            // Crea un elemento HTML button mediante JavaScript.
+            const boton = document.createElement("button");
+            // Define el botón como botón normal, sin enviar formularios.
+            boton.type = "button";
+            // Asigna al botón la clase CSS option-btn.
+            boton.className = "option-btn";
+            // Establece el texto del botón con el número y la pregunta.
+            boton.textContent = (indice + 1) + ". " + item.pregunta;
+            // Añade un evento que reacciona cuando el usuario hace clic.
+            boton.addEventListener("click", function() {
+                // Llama a responder y le pasa el índice de la pregunta seleccionada.
+                responder(indice);
+            // Cierra la función de devolución de llamada y/o la llamada al método abierta anteriormente.
+            });
+            // Agrega el botón al contenedor de opciones.
+            chatOptions.appendChild(boton);
+        // Cierra la función de devolución de llamada y/o la llamada al método abierta anteriormente.
+        });
+
+        // Declara la función que muestra la pregunta elegida y su respuesta.
+        function responder(indice) {
+            // Obtiene del arreglo la pregunta y respuesta del índice recibido.
+            const item = preguntas[indice];
+            // Comprueba si existe la pregunta; si no existe, return detiene la función.
+            if (!item) return;
+
+            // Crea un div para representar el mensaje de la persona usuaria.
+            const mensajeUsuario = document.createElement("div");
+            // Asigna las clases CSS del mensaje del usuario.
+            mensajeUsuario.className = "chat-message chat-user-message";
+            // Coloca la pregunta elegida como texto del mensaje del usuario.
+            mensajeUsuario.textContent = item.pregunta;
+            // Añade el mensaje del usuario al área de conversación.
+            chatMessages.appendChild(mensajeUsuario);
+
+            // Crea un div para representar la respuesta del chatbot.
+            const mensajeBot = document.createElement("div");
+            // Asigna las clases CSS del mensaje del chatbot.
+            mensajeBot.className = "chat-message chat-bot-message";
+            // Coloca la respuesta asociada a la pregunta en el mensaje del bot.
+            mensajeBot.textContent = item.respuesta;
+            // Añade la respuesta del chatbot al área de conversación.
+            chatMessages.appendChild(mensajeBot);
+
+            // Desplaza el área de mensajes hasta el final para mostrar la respuesta reciente.
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        // Cierra el bloque de código abierto anteriormente.
+        }
+// Cierra el bloque de JavaScript.
+    </script>
+<!-- Cierra la etiqueta body. -->
+</body>
+<!-- Cierra la etiqueta html. -->
+</html>

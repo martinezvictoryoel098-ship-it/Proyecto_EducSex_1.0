@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crear cuenta | EducSex</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #07366b, #19a5e8);
+            min-height: 100vh;
+        }
+
+        .registro-contenedor {
+            max-width: 650px;
+            width: 94%;
+            margin: 45px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0,0,0,.22);
+        }
+
+        .registro-encabezado {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .registro-encabezado .icono {
+            font-size: 55px;
+        }
+
+        .registro-encabezado h1 {
+            color: #0756a5;
+            font-weight: bold;
+            font-size: 29px;
+        }
+
+        .registro-encabezado p {
+            color: #687789;
+        }
+
+        .registro-contenedor label {
+            display: block;
+            font-weight: bold;
+            color: #07366b;
+            margin-bottom: 7px;
+        }
+
+        .registro-contenedor input,
+        .registro-contenedor select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce5ef;
+            border-radius: 8px;
+            margin-bottom: 17px;
+        }
+
+        .registro-contenedor input:focus,
+        .registro-contenedor select:focus {
+            outline: none;
+            border-color: #19a5e8;
+            box-shadow: 0 0 5px #19a5e8;
+        }
+
+        .btn-registro {
+            width: 100%;
+            padding: 13px;
+            background: #0756a5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: .3s;
+        }
+
+        .btn-registro:hover {
+            background: #07366b;
+        }
+
+        .registro-enlaces {
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        .registro-enlaces a {
+            color: #0756a5;
+            font-weight: bold;
+        }
+
+        .nota {
+            font-size: 13px;
+            color: #687789;
+            margin-top: -10px;
+            margin-bottom: 18px;
+        }
+
+        .campo-dinamico {
+            display: none;
+        }
+
+        .aviso-rol {
+            background: #e8f3ff;
+            border-left: 4px solid #0756a5;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        @media(max-width: 500px) {
+            .registro-contenedor {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="encabezado">
+    <h1><div class="logo-acceso">
+    <img src="logo.png" alt="Logo CECyTO Vial">
+</div> EducSex</h1>
+    <p>Educación y seguridad vial para todos</p>
+</header>
+
+<main class="registro-contenedor">
+
+    <div class="registro-encabezado">
+        <div class="icono">📝</div>
+        <h1>Crear una cuenta</h1>
+        <p>
+            Regístrate para acceder a las herramientas
+            educativas de EducSex.
+        </p>
+    </div>
+
+    <form id="formRegistro">
+
+        <!-- TIPO DE CUENTA -->
+
+        <label for="tipoCuenta">¿Qué tipo de usuario eres?</label>
+
+        <select id="tipoCuenta" required>
+            <option value="">Selecciona una opción</option>
+            <option value="estudiante">Alumno</option>
+            <option value="docente">Docente</option>
+            <option value="administrativo">Personal administrativo</option>
+        </select>
+
+        <div class="aviso-rol">
+            Selecciona tu tipo de usuario para mostrar los campos correspondientes.
+            Las cuentas de personal docente y administrativo requieren autorización.
+        </div>
+
+        <!-- DATOS PERSONALES -->
+
+        <label for="nombreCompleto">Nombre completo</label>
+        <input
+            type="text"
+            id="nombreCompleto"
+            placeholder="Escribe tu nombre completo"
+            required
+        >
+
+        <label for="apodo">Apodo de usuario</label>
+        <input
+            type="text"
+            id="apodo"
+            placeholder="Crea un apodo para ingresar"
+            required
+        >
+
+        <label for="edad">Edad</label>
+        <input
+            type="number"
+            id="edad"
+            min="13"
+            max="99"
+            placeholder="Escribe tu edad"
+            required
+        >
+
+        <label for="correo">Correo electrónico</label>
+        <input
+            type="email"
+            id="correo"
+            placeholder="ejemplo@correo.com"
+            required
+        >
+
+        <label for="telefono">Teléfono</label>
+        <input
+            type="tel"
+            id="telefono"
+            placeholder="Número de teléfono"
+        >
+
+        <!-- CAMPO PARA ALUMNOS -->
+
+        <div id="campoGrupo" class="campo-dinamico">
+
+            <label for="grupo">Grupo</label>
+
+            <select id="grupo">
+                <option value="">Selecciona tu grupo</option>
+                <option value="501">501</option>
+                <option value="502">502</option>
+                <option value="503">503</option>
+                <option value="504">504</option>
+                <option value="505">505</option>
+                <option value="506">506</option>
+                <option value="Otro">Otro</option>
+            </select>
+
+        </div>
+
+        <!-- CAMPO PARA DOCENTES -->
+
+        <div id="campoAsignatura" class="campo-dinamico">
+
+            <label for="asignatura">Asignatura que impartes</label>
+
+            <input
+                type="text"
+                id="asignatura"
+                placeholder="Ejemplo: Matemáticas, Informática..."
+            >
+
+        </div>
+
+        <!-- CAMPO PARA PERSONAL ADMINISTRATIVO -->
+
+        <div id="campoCargo" class="campo-dinamico">
+
+            <label for="cargo">¿Qué puesto desempeñas?</label>
+
+            <select id="cargo">
+                <option value="">Selecciona tu puesto</option>
+                <option value="Orientador">Orientador</option>
+                <option value="Director">Director</option>
+                <option value="Coordinador">Coordinador</option>
+                <option value="Vinculación">Vinculación</option>
+                <option value="Subdirector">Subdirector</option>
+            </select>
+
+        </div>
+
+        <!-- CONTRASEÑA -->
+
+        <label for="password">Contraseña</label>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Crea una contraseña"
+            minlength="8"
+            required
+        >
+
+        <p class="nota">
+            Debe contener al menos 8 caracteres, una mayúscula,
+            una minúscula, un número y un símbolo.
+        </p>
+
+        <label for="confirmarPassword">Confirmar contraseña</label>
+
+        <input
+            type="password"
+            id="confirmarPassword"
+            placeholder="Repite tu contraseña"
+            minlength="8"
+            required
+        >
+
+        <button type="submit" class="btn-registro">
+            📝 Crear mi cuenta
+        </button>
+
+    </form>
+
+    <div class="registro-enlaces">
+
+        <p>¿Ya tienes una cuenta?</p>
+
+        <a href="index.html">🔐 Iniciar sesión</a>
+
+        <hr>
+
+        
+
+    </div>
+
+</main>
+
+<footer>
+    <p><strong>CECyTO Vial © 2026</strong></p>
+    <p>Promoviendo una cultura de seguridad vial.</p>
+</footer>
+
+<script>
+    // Mostrar campos según el tipo de usuario
+
+    const tipoCuenta = document.getElementById("tipoCuenta");
+
+    const campoGrupo = document.getElementById("campoGrupo");
+    const campoAsignatura = document.getElementById("campoAsignatura");
+    const campoCargo = document.getElementById("campoCargo");
+
+    const grupo = document.getElementById("grupo");
+    const asignatura = document.getElementById("asignatura");
+    const cargo = document.getElementById("cargo");
+
+    tipoCuenta.addEventListener("change", function () {
+
+        // Ocultar todos los campos
+        campoGrupo.style.display = "none";
+        campoAsignatura.style.display = "none";
+        campoCargo.style.display = "none";
+
+        grupo.required = false;
+        asignatura.required = false;
+        cargo.required = false;
+
+        grupo.value = "";
+        asignatura.value = "";
+        cargo.value = "";
+
+        // Mostrar campo correspondiente
+        if (this.value === "estudiante") {
+
+            campoGrupo.style.display = "block";
+            grupo.required = true;
+
+        } else if (this.value === "docente") {
+
+            campoAsignatura.style.display = "block";
+            asignatura.required = true;
+
+        } else if (this.value === "administrativo") {
+
+            campoCargo.style.display = "block";
+            cargo.required = true;
+
+        }
+
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<!-- Indica que el documento utiliza HTML5, la versión moderna de HTML. -->
+
+<html lang="es">
+<!-- Abre el documento HTML y establece que el idioma principal es español. -->
+
+<head>
+    <!-- Abre la sección de configuración del documento. -->
+
+    <meta charset="UTF-8">
+    <!-- Define la codificación UTF-8 para mostrar correctamente letras, tildes y eñes. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Adapta el ancho de la página al ancho de la pantalla del dispositivo.
+         initial-scale=1.0 establece el zoom inicial al 100 %. -->
+
+    <title>EducSex Plantel Villa Victoria</title>
+    <!-- Abre y cierra la etiqueta title; establece el título de la pestaña del navegador. -->
+
+    <link rel="stylesheet" href="estilos.css">
+    <!-- link relaciona este documento con otro recurso.
+         rel="stylesheet" indica que el recurso es una hoja de estilos CSS.
+         href="estilos.css" indica el nombre y la ruta del archivo CSS.
+         Esta etiqueta no necesita una etiqueta de cierre. -->
+
+</head>
+<!-- Cierra la sección de configuración head. -->
+
+<body>
+<!-- Abre el cuerpo del documento; aquí se coloca el contenido de la página web. -->
+
+    
+<header class="encabezado">
+    <!-- Abre el encabezado principal de la página.
+         class="encabezado" asigna una clase que puede utilizarse para aplicar estilos CSS. -->
+
+    <div class="identidad">
+        <!-- Abre un contenedor genérico para agrupar los elementos de identidad institucional.
+             div sirve para organizar contenido y no tiene un significado visual propio. -->
+
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold"
+   href="inicio.html">
+
+    <img src="logo.png"
+         
+         class="logo-circular">
+
+    
+
+</a>
+        <!-- Cierra el contenedor escudo. -->
+
+        <div class="institucion">
+            <!-- Abre un contenedor que agrupa la información de la institución. -->
+
+            <h1>EducSex CECyTEM Plantel Villa Victoria</h1>
+            <!-- h1 abre y cierra el encabezado de nivel principal.
+                 El texto entre ambas etiquetas es el título principal visible de la página. -->
+
+            <p>EducSex</p>
+            <!-- p abre y cierra un párrafo que muestra la palabra EducSex. -->
+
+            <p>Educación sexual y prevención del embarazo adolescente</p>
+            <!-- Abre y cierra un párrafo con la descripción del proyecto educativo. -->
+
+        </div>
+        <!-- Cierra el contenedor institucion. -->
+
+    </div>
+    <!-- Cierra el contenedor identidad. -->
+
+</header>
+<!-- Cierra el encabezado principal de la página. -->
+
+
+<main class="contenedor">
+<!-- Abre el contenido principal de la página.
+     main identifica el contenido central del documento.
+     class="contenedor" permite aplicar estilos CSS a este elemento. -->
+
+
+<section class="portada">
+    <!-- Abre una sección de portada que agrupa el texto de bienvenida y la imagen. -->
+
+    <div class="contenido-portada">
+        <!-- Abre un contenedor para organizar el texto y el botón de la portada. -->
+
+        <h2>Bienvenidos a EducSex</h2>
+        <!-- h2 abre y cierra un encabezado de segundo nivel.
+             Se utiliza como título de la sección de bienvenida. -->
+
+        <p>
+            <!-- Abre un párrafo para presentar la descripción de la página. -->
+
+            Un espacio educativo para aprender sobre salud sexual,
+            prevención del embarazo adolescente y métodos anticonceptivos.
+            <!-- Contiene el texto descriptivo que se mostrará en el párrafo. -->
+
+        </p>
+        <!-- Cierra el párrafo de descripción. -->
+
+        <p><strong>Grupo 503</strong></p>
+        <!-- p abre y cierra un párrafo.
+             strong abre y cierra una etiqueta que da importancia al texto
+             y normalmente lo muestra en negrita.
+             Grupo 503 es el texto destacado. -->
+        <a href="admin.html" class="btn-admin">
+          Panel de administración
+        </a>
+
+        <a href="menu.html" class="btn-admin">
+            <!-- Abre un enlace que permite navegar a otra página.
+                 href="menu.html" indica el destino del enlace.
+                 class="boton" permite darle apariencia de botón mediante CSS. -->
+
+            Ingresar a la Pagina Principal
+            <!-- Es el texto visible sobre el que el usuario puede hacer clic. -->
+
+        </a>
+        <!-- Cierra el enlace. -->
+
+    </div>
+    <!-- Cierra el contenedor contenido-portada. -->
+
+
+    <div class="imagen-portada">
+        <!-- Abre un contenedor destinado a colocar la imagen de la portada. -->
+
+        <img src="escuela.png"
+             alt="Estudiantes y educación sexual">
+        <!-- img inserta una imagen en la página y no necesita etiqueta de cierre.
+             src indica la ubicación del archivo de imagen en la computadora.
+             alt proporciona un texto alternativo que describe la imagen
+             si no se puede visualizar y ayuda a la accesibilidad.
+             La ruta actual es una ruta local de Windows, por lo que puede
+             no funcionar al abrir el proyecto en otra computadora o servidor. -->
+
+    </div>
+    <!-- Cierra el contenedor imagen-portada. -->
+
+</section>
+<!-- Cierra la sección portada. -->
+
+
+<section class="bloque">
+    <!-- Abre una sección de contenido identificada con la clase bloque. -->
+
+    <h2>Conoce nuestro proyecto</h2>
+    <!-- Abre y cierra un encabezado de segundo nivel con el título de la sección. -->
+
+    <p>
+        <!-- Abre un párrafo que explica el propósito del proyecto. -->
+
+        Este proyecto tiene como propósito informar y orientar a los
+        adolescentes mediante contenidos educativos que promueven
+        decisiones responsables, el respeto y el cuidado de la salud.
+        <!-- Escribe el texto que explica los objetivos de EducSex. -->
+
+    </p>
+    <!-- Cierra el párrafo que describe el proyecto. -->
+
+</section>
+<!-- Cierra la sección Conoce nuestro proyecto. -->
+
+
+<section class="bloque">
+    <!-- Abre otra sección que utiliza la misma clase bloque para sus estilos. -->
+
+    <h2>Integrantes y desarrolladores</h2>
+    <!-- Abre y cierra el encabezado de la lista de integrantes. -->
+
+    <ul>
+        <!-- Abre una lista desordenada.
+             ul organiza elementos en una lista que normalmente utiliza viñetas. -->
+
+        <li>Integrante 1: Victor Yoel Martinez Lopez.</li>
+        <!-- li abre y cierra un elemento de la lista con el nombre del integrante 1. -->
+
+        <li>Integrante 2: Fernanda Martìnez Moreno</li>
+        <!-- li abre y cierra un elemento de la lista con el nombre del integrante 2. -->
+
+        <li>Integrante 3: Ana Ledy Martìnez Martìnez</li>
+        <!-- li abre y cierra un elemento de la lista con el nombre del integrante 3. -->
+
+        <li>Integrante 4: David Martìnez Zepeda</li>
+        <!-- li abre y cierra un elemento de la lista con el nombre del integrante 4. -->
+
+        <li>Integrante 5: Aide Guadalupe  Moreno Lopezx </li>
+        <!-- li abre y cierra un elemento de la lista con el nombre del integrante 5.
+             Se conserva el texto original, incluido Lopezx, para no modificarlo. -->
+
+    </ul>
+    <!-- Cierra la lista desordenada. -->
+
+</section>
+<!-- Cierra la sección Integrantes y desarrolladores. -->
+
+</main>
+<!-- Cierra el contenido principal de la página. -->
+
+
+<footer class="pie">
+    <!-- Abre el pie de página.
+         footer contiene información complementaria, como créditos o datos del proyecto.
+         class="pie" permite aplicar estilos CSS al pie de página. -->
+
+    <p>CECyTEM Villa Victoria | Grupo 503</p>
+    <!-- Abre y cierra un párrafo con el nombre de la institución y el grupo.
+         El símbolo | es un carácter de texto que funciona como separador visual. -->
+
+    <p>Proyecto EducSex</p>
+    <!-- Abre y cierra un párrafo que identifica el nombre del proyecto. -->
+
+</footer>
+<!-- Cierra el pie de página. -->
+<!-- Conexión con Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Configuración de Supabase -->
+<script src="supabase.js"></script>
+
+
+</body>
+<!-- Cierra el cuerpo del documento, donde se encuentra el contenido visible. -->
+
+</html>
+<!-- Cierra el documento HTML completo. -->

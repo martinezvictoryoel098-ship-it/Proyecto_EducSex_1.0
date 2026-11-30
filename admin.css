@@ -1,0 +1,198 @@
+
+/* =================================
+   PANEL DE ADMINISTRACIÓN
+================================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.admin-header {
+    background: linear-gradient(120deg, #003b73, #0078d7);
+    color: white;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.admin-header h1 {
+    margin: 0 0 8px;
+}
+
+.admin-header p {
+    margin: 0;
+}
+
+.btn-salir {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.admin-contenido {
+    width: 90%;
+    max-width: 1300px;
+    margin: 30px auto;
+}
+
+.admin-bienvenida,
+.admin-tabla {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.07);
+    margin-bottom: 25px;
+}
+
+.admin-bienvenida h2 {
+    color: #0056a6;
+}
+
+.admin-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.estadistica {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 14px;
+    border-bottom: 5px solid #0078d7;
+    box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+
+.estadistica h3 {
+    color: #0078d7;
+    font-size: 32px;
+    margin: 0 0 8px;
+}
+
+.estadistica p {
+    margin: 0;
+    color: #64748b;
+}
+
+.tabla-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.tabla-encabezado h2 {
+    color: #0056a6;
+    margin-bottom: 5px;
+}
+
+#buscarUsuario {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    width: 260px;
+    max-width: 100%;
+}
+
+#buscarUsuario:focus {
+    outline: 2px solid #0078d7;
+}
+
+.tabla-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    background: #0056a6;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+.estado-activo {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.estado-pendiente {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.btn-editar,
+.btn-eliminar {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.btn-editar {
+    background: #0078d7;
+}
+
+.btn-eliminar {
+    background: #dc2626;
+}
+
+.btn-editar:hover,
+.btn-eliminar:hover,
+.btn-salir:hover {
+    opacity: .85;
+}
+
+.mensaje-vacio {
+    text-align: center;
+    color: #64748b;
+    padding: 20px;
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .admin-header {
+        align-items: flex-start;
+    }
+
+    .admin-contenido {
+        width: 94%;
+    }
+
+    .admin-bienvenida,
+    .admin-tabla {
+        padding: 16px;
+    }
+
+    #buscarUsuario {
+        width: 100%;
+    }
+}

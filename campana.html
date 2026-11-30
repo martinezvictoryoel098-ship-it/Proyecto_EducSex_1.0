@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaña | EducSex Villa Victoria</title>
+<link rel="stylesheet" href="estilos.css">
+
+<style>
+.campana {
+    width: min(1120px, 94%);
+    margin: 28px auto;
+    color: #263746;
+}
+
+.hero {
+    padding: 38px;
+    color: white;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #075985eF, #0284c7d9),
+    url('cam1.png') center/cover;
+}
+
+.hero h2 {
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.seccion {
+    background: white;
+    padding: 23px;
+    border: 1px solid #dbe7ef;
+    border-radius: 15px;
+    margin: 22px 0;
+    box-shadow: 0 4px 14px #1230440c;
+}
+
+.seccion h2 {
+    color: #075985;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 17px;
+}
+
+.card {
+    border: 1px solid #dbe7ef;
+    border-radius: 13px;
+    overflow: hidden;
+    background: white;
+}
+
+.card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.card img:hover {
+    transform: scale(1.03);
+}
+
+.card div {
+    padding: 17px;
+}
+
+.card h3 {
+    color: #075985;
+}
+
+.boton {
+    display: inline-block;
+    background: #075985;
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    margin: 6px 5px 0 0;
+    font-weight: bold;
+}
+
+.boton.claro {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.aviso {
+    background: #eaf6ff;
+    border-left: 5px solid #0284c7;
+    padding: 16px;
+    border-radius: 8px;
+    line-height: 1.7;
+}
+
+/* CARRUSEL */
+/* CARRUSEL ADAPTABLE */
+.carousel {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #073b5b;
+    color: white;
+}
+
+.slide {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 300px;
+}
+
+.slide.activo {
+    display: grid;
+}
+
+/* Las imágenes se adaptan y se muestran completas */
+.slide img {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    background: #ffffff;
+    cursor: default;
+}
+
+.slide-texto {
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Botones del carrusel */
+.controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.controles button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #075985;
+    color: white;
+    cursor: pointer;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 650px) {
+    .slide.activo {
+        grid-template-columns: 1fr;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 250px;
+        object-fit: contain;
+    }
+
+    .slide-texto {
+        padding: 18px;
+    }
+}
+
+/* VISOR DE IMÁGENES */
+#visorImagen {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#imagenAmpliada {
+    display: block;
+    max-width: 95vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#cerrarVisor {
+    position: absolute;
+    top: 12px;
+    right: 25px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+.preguntas details {
+    border-bottom: 1px solid #dbe7ef;
+    padding: 14px 0;
+}
+
+.preguntas summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #075985;
+}
+
+@media (max-width: 650px) {
+    .hero {
+        padding: 24px;
+    }
+
+    .slide.activo {
+        grid-template-columns: 1fr;
+    }
+
+    .slide img {
+        height: 200px;
+    }
+
+    .seccion {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="encabezado">
+    <div class="identidad">
+         <a class="navbar-brand d-flex align-items-center gap-2 fw-bold"
+   href="inicio.html">
+
+    <img src="logo.png"
+         
+         class="logo-circular">
+
+    
+
+</a>
+        <div class="institucion">
+            <h1>EducSex Plantel Villa Victoria  |Campaña |Grupo 503</h1>
+            <p>Grupo 503 · Prevención del embarazo adolescente</p>
+        </div>
+    </div>
+</header>
+    <nav class="navegacion">
+        <a href="inicio.html">Inicio</a>
+        <a href="menu.html">¿Qué es?</a>
+        <a href="metodos.html">Métodos Anticonseptivos</a>
+        <a href="campana.html">Campaña</a>
+        <a href="galeria.html">Galería</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="test.html">Cuestionario</a>
+    </nav>
+<main class="campana">
+
+    <section class="hero">
+        <h2>¡Tu futuro cuenta!</h2>
+        <p>
+            Infórmate, cuida tu salud y toma decisiones responsables.
+            La prevención del embarazo adolescente comienza con educación,
+            respeto y acceso a información confiable.
+        </p>
+        <a class="boton" href="metodos.html">Conoce los métodos</a>
+        <a class="boton claro" href="test.html">Contesta el cuestionario</a>
+    </section>
+
+    <section class="seccion">
+        <h2>Carrusel informativo</h2>
+        <p>El carrusel cambia automáticamente y puedes usar sus botones para navegar.</p>
+
+        <div class="carousel">
+
+            <article class="slide activo">
+                <img src="cam2.png" alt="Jóvenes en un entorno educativo">
+                <div class="slide-texto">
+                    <h3>La información te da herramientas</h3>
+                    <p>Conocer la salud sexual y reproductiva ayuda a tomar decisiones informadas.</p>
+                </div>
+            </article>
+
+            <article class="slide">
+                <img src="cam3.png" alt="Personal de salud brindando orientación">
+                <div class="slide-texto">
+                    <h3>Pregunta sin miedo</h3>
+                    <p>Acude a un centro de salud para recibir orientación sobre anticonceptivos y prevención de ITS.</p>
+                </div>
+            </article>
+
+            <article class="slide">
+                <img src="cam4.png" alt="Grupo de amistades">
+                <div class="slide-texto">
+                    <h3>El respeto es fundamental</h3>
+                    <p>Toda decisión debe ser libre, informada y sin presión.</p>
+                </div>
+            </article>
+
+            <article class="slide">
+                <img src="cam5.png" alt="Estudiantes colaborando">
+                <div class="slide-texto">
+                    <h3>Tus metas importan</h3>
+                    <p>Tus estudios, proyectos y bienestar merecen apoyo y orientación.</p>
+                </div>
+            </article>
+
+            <article class="slide">
+                <img src="cam6.png" alt="Profesional de salud">
+                <div class="slide-texto">
+                    <h3>Prevenir es responsabilidad compartida</h3>
+                    <p>La prevención requiere información, respeto y acceso a servicios de salud.</p>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="controles">
+            <button type="button" id="anterior">← Anterior</button>
+            <span id="indicador">1 de 5</span>
+            <button type="button" id="siguiente">Siguiente →</button>
+        </div>
+    </section>
+
+    <section class="seccion">
+        <h2>Objetivo de nuestra campaña</h2>
+        <p>
+            Promover información confiable sobre la prevención del embarazo
+            adolescente, los métodos anticonceptivos, el consentimiento y
+            el acceso a servicios de salud.
+        </p>
+    </section>
+
+    <section class="seccion">
+        <h2>Mensajes principales</h2>
+
+        <div class="grid">
+            <article class="card">
+                <img src="inf1.png" alt="Estudiantes participando">
+                <div>
+                    <h3>Infórmate sin miedo</h3>
+                    <p>Busca información confiable y pregunta cuando tengas dudas.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="inf2.png" alt="Atención profesional de salud">
+                <div>
+                    <h3>Conoce tus opciones</h3>
+                    <p>Los métodos anticonceptivos tienen distintas características y formas de uso.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="inf3.png" alt="Amistades conviviendo">
+                <div>
+                    <h3>Respeta y escucha</h3>
+                    <p>Las relaciones saludables se basan en el consentimiento y el respeto mutuo.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="seccion">
+        <h2>Mitos y realidades</h2>
+
+        <div class="grid">
+            <article class="card">
+                <div>
+                    <h3>Mito: “No hay riesgo la primera vez”.</h3>
+                    <p><strong>Realidad:</strong> puede existir riesgo de embarazo y de infecciones de transmisión sexual.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <h3>Mito: “Todos los anticonceptivos previenen las ITS”.</h3>
+                    <p><strong>Realidad:</strong> el preservativo ayuda a reducir el riesgo de muchas ITS; otros métodos no lo hacen.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <h3>Mito: “Pedir orientación da vergüenza”.</h3>
+                    <p><strong>Realidad:</strong> solicitar información es una forma responsable de cuidar tu salud.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="seccion">
+        <h2>¿Cómo puedes participar?</h2>
+        <ol>
+            <li>Comparte información de fuentes confiables.</li>
+            <li>Evita las burlas y los juicios hacia otras personas.</li>
+            <li>Invita a tus compañeros a conocer EducSex Villa Victoria.</li>
+            <li>Busca orientación profesional cuando tengas dudas.</li>
+        </ol>
+
+        <div class="aviso">
+            <strong>¡Tu futuro cuenta!</strong>
+            Informarte, respetarte y pedir orientación son pasos importantes
+            para cuidar tu bienestar.
+        </div>
+    </section>
+
+    <section class="seccion preguntas">
+        <h2>Preguntas frecuentes</h2>
+
+        <details>
+            <summary>¿Dónde puedo obtener información confiable?</summary>
+            <p>En centros de salud, servicios para adolescentes y sitios de instituciones reconocidas.</p>
+        </details>
+
+        <details>
+            <summary>¿Todos los métodos anticonceptivos son iguales?</summary>
+            <p>No. Varían en eficacia, duración y forma de uso. Consulta con personal de salud.</p>
+        </details>
+
+        <details>
+            <summary>¿Qué hago si siento presión?</summary>
+            <p>Habla con una persona adulta de confianza, personal de orientación escolar o un servicio de apoyo.</p>
+        </details>
+    </section>
+
+    <section class="seccion">
+        <h2>Fuentes de información</h2>
+        <ul>
+            <li><a href="https://enapea.segob.gob.mx/" target="_blank" rel="noopener noreferrer">ENAPEA</a></li>
+            <li><a href="https://www.unicef.org/mexico/" target="_blank" rel="noopener noreferrer">UNICEF México</a></li>
+            <li><a href="https://www.who.int/es/health-topics/adolescent-health" target="_blank" rel="noopener noreferrer">Organización Mundial de la Salud</a></li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="pie">
+    <p>EducSex Villa Victoria | CECyTEM | Grupo 503</p>
+    <p>Campaña educativa para promover la prevención, el respeto y el bienestar.</p>
+</footer>
+
+<!-- VISOR PARA AMPLIAR SOLO INF1, INF2 E INF3 -->
+<div id="visorImagen" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button id="cerrarVisor" type="button" aria-label="Cerrar imagen">&times;</button>
+    <img id="imagenAmpliada" src="" alt="Imagen ampliada">
+</div>
+
+<script>
+// CARRUSEL AUTOMÁTICO
+const slides = Array.from(document.querySelectorAll(".slide"));
+const indicador = document.getElementById("indicador");
+let actual = 0;
+let intervalo;
+
+function mostrar(indice) {
+    slides[actual].classList.remove("activo");
+    actual = (indice + slides.length) % slides.length;
+    slides[actual].classList.add("activo");
+    indicador.textContent = (actual + 1) + " de " + slides.length;
+}
+
+function reiniciarCarrusel() {
+    clearInterval(intervalo);
+    intervalo = setInterval(() => mostrar(actual + 1), 6000);
+}
+
+document.getElementById("anterior").addEventListener("click", () => {
+    mostrar(actual - 1);
+    reiniciarCarrusel();
+});
+
+document.getElementById("siguiente").addEventListener("click", () => {
+    mostrar(actual + 1);
+    reiniciarCarrusel();
+});
+
+reiniciarCarrusel();
+
+// AMPLIAR SOLAMENTE LAS TRES IMÁGENES DE MENSAJES PRINCIPALES
+const visor = document.getElementById("visorImagen");
+const imagenAmpliada = document.getElementById("imagenAmpliada");
+const cerrarVisor = document.getElementById("cerrarVisor");
+
+document.querySelectorAll(
+    '.card img[src="inf1.png"], .card img[src="inf2.png"], .card img[src="inf3.png"]'
+).forEach(imagen => {
+    imagen.addEventListener("click", () => {
+        imagenAmpliada.src = imagen.src;
+        imagenAmpliada.alt = imagen.alt || "Imagen ampliada";
+        visor.style.display = "flex";
+        cerrarVisor.focus();
+    });
+});
+
+function cerrarImagen() {
+    visor.style.display = "none";
+    imagenAmpliada.src = "";
+}
+
+cerrarVisor.addEventListener("click", cerrarImagen);
+
+visor.addEventListener("click", evento => {
+    if (evento.target === visor) {
+        cerrarImagen();
+    }
+});
+
+document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape") {
+        cerrarImagen();
+    }
+});
+</script>
+
+</body>
+</html>

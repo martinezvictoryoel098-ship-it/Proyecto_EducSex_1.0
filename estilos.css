@@ -1,0 +1,1605 @@
+
+/* CONFIGURACIÓN GENERAL */
+/* Aplica esta regla a todos los elementos de la página. */
+* {
+    /* incluye el relleno y el borde dentro del tamaño calculado del elemento: border-box. */
+    box-sizing: border-box;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Define variables CSS globales que se reutilizan en los estilos. */
+:root {
+    /* define la variable personalizada --azul con el valor #075985. */
+    --azul: #075985;
+    /* define la variable personalizada --azul-oscuro con el valor #0c2d48. */
+    --azul-oscuro: #0c2d48;
+    /* define la variable personalizada --azul-claro con el valor #e0f2fe. */
+    --azul-claro: #e0f2fe;
+    /* define la variable personalizada --blanco con el valor #ffffff. */
+    --blanco: #ffffff;
+    /* define la variable personalizada --fondo con el valor #f1f7fc. */
+    --fondo: #f1f7fc;
+    /* define la variable personalizada --texto con el valor #243447. */
+    --texto: #243447;
+    /* define la variable personalizada --verde con el valor #15803d. */
+    --verde: #15803d;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para los elementos html. */
+html {
+    /* establece la propiedad scroll-behavior: smooth. */
+    scroll-behavior: smooth;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para los elementos body. */
+body {
+    /* define el espacio exterior del elemento: 0. */
+    margin: 0;
+    /* elige la familia tipográfica: Arial, Helvetica, sans-serif. */
+    font-family: Arial, Helvetica, sans-serif;
+    /* establece el fondo del elemento: var(--fondo). */
+    background: var(--fondo);
+    /* establece el color del texto: var(--texto). */
+    color: var(--texto);
+    /* define la altura de línea y la separación vertical del texto: 1.6. */
+    line-height: 1.6;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para los elementos a. */
+a {
+    /* establece el color del texto: var(--azul). */
+    color: var(--azul);
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Abre el bloque de estilos para el selector a:hover. */
+a:hover {
+    /* establece el color del texto: #0e7490. */
+    color: #0e7490;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* ENCABEZADO */
+/* Comienza las reglas de estilo para el elemento o clase .encabezado. */
+.encabezado {
+    /* define el espacio interior entre el contenido y el borde: 28px 20px. */
+    padding: 28px 20px;
+    /* establece el color del texto: var(--blanco). */
+    color: var(--blanco);
+    /* establece el fondo del elemento: linear-gradient(120deg, #0c2d48, #075985, #0284c7). */
+    background: linear-gradient(120deg, #0c2d48, #075985, #0284c7);
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .identidad. */
+.identidad {
+    /* establece el ancho máximo del elemento: 1150px. */
+    max-width: 1150px;
+    /* define el espacio exterior del elemento: auto. */
+    margin: auto;
+    /* define cómo se presenta el elemento en el diseño: flex. */
+    display: flex;
+    /* alinea los elementos en el eje transversal: center. */
+    align-items: center;
+    /* define el espacio entre elementos: 22px. */
+    gap: 22px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .escudo. */
+.escudo {
+    /* establece el ancho mínimo del elemento: 105px. */
+    min-width: 105px;
+    /* establece la altura mínima del elemento: 105px. */
+    min-height: 105px;
+    /* define el borde del elemento: 3px solid white. */
+    border: 3px solid white;
+    /* redondea las esquinas: 50%. */
+    border-radius: 50%;
+    /* define cómo se presenta el elemento en el diseño: flex. */
+    display: flex;
+    /* distribuye los elementos en el eje principal: center. */
+    justify-content: center;
+    /* alinea los elementos en el eje transversal: center. */
+    align-items: center;
+    /* alinea el texto horizontalmente: center. */
+    text-align: center;
+    /* define el espacio interior entre el contenido y el borde: 12px. */
+    padding: 12px;
+    /* define el tamaño de la letra: 17px. */
+    font-size: 17px;
+    /* define el grosor de la letra: bold. */
+    font-weight: bold;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .institucion h1. */
+.institucion h1 {
+    /* define el espacio exterior del elemento: 0 0 5px. */
+    margin: 0 0 5px;
+    /* define el tamaño de la letra: clamp(25px, 4vw, 38px). */
+    font-size: clamp(25px, 4vw, 38px);
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .institucion p. */
+.institucion p {
+    /* define el espacio exterior del elemento: 4px 0. */
+    margin: 4px 0;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* MENÚ */
+/* Comienza las reglas de estilo para el elemento o clase .navegacion. */
+.navegacion {
+    /* establece el fondo del elemento: var(--blanco). */
+    background: var(--blanco);
+    /* define el espacio interior entre el contenido y el borde: 12px. */
+    padding: 12px;
+    /* define cómo se presenta el elemento en el diseño: flex. */
+    display: flex;
+    /* distribuye los elementos en el eje principal: center. */
+    justify-content: center;
+    /* permite que los elementos flexibles pasen a otra línea: wrap. */
+    flex-wrap: wrap;
+    /* define el espacio entre elementos: 8px. */
+    gap: 8px;
+    /* agrega una sombra alrededor del elemento: 0 3px 10px #00000012. */
+    box-shadow: 0 3px 10px #00000012;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .navegacion a. */
+.navegacion a {
+    /* controla la decoración del texto, como el subrayado: none. */
+    text-decoration: none;
+    /* establece el color del texto: var(--azul-oscuro). */
+    color: var(--azul-oscuro);
+    /* define el espacio interior entre el contenido y el borde: 10px 14px. */
+    padding: 10px 14px;
+    /* redondea las esquinas: 20px. */
+    border-radius: 20px;
+    /* define el grosor de la letra: bold. */
+    font-weight: bold;
+    /* suaviza los cambios visuales entre estados: 0.2s. */
+    transition: 0.2s;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .navegacion a:hover. */
+.navegacion a:hover {
+    /* establece el fondo del elemento: var(--azul). */
+    background: var(--azul);
+    /* establece el color del texto: white. */
+    color: white;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* CONTENIDO */
+/* Comienza las reglas de estilo para el elemento o clase .contenedor. */
+.contenedor {
+    /* establece el ancho del elemento: min(1150px, 92%). */
+    width: min(1150px, 92%);
+    /* define el espacio exterior del elemento: 30px auto. */
+    margin: 30px auto;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .portada. */
+.portada {
+    /* define el espacio interior entre el contenido y el borde: 55px 30px. */
+    padding: 55px 30px;
+    /* redondea las esquinas: 20px. */
+    border-radius: 20px;
+    /* establece el fondo del elemento: linear-gradient(130deg, #dbeafe, #ffffff). */
+    background: linear-gradient(130deg, #dbeafe, #ffffff);
+    /* define el borde del elemento: 1px solid #bfdbfe. */
+    border: 1px solid #bfdbfe;
+    /* alinea el texto horizontalmente: center. */
+    text-align: center;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .portada h2. */
+.portada h2 {
+    /* establece el color del texto: var(--azul-oscuro). */
+    color: var(--azul-oscuro);
+    /* define el tamaño de la letra: clamp(28px, 4vw, 44px). */
+    font-size: clamp(28px, 4vw, 44px);
+    /* define el espacio exterior del elemento: 10px 0. */
+    margin: 10px 0;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .portada p. */
+.portada p {
+    /* establece el ancho máximo del elemento: 760px. */
+    max-width: 760px;
+    /* define el espacio exterior del elemento: 12px auto 22px. */
+    margin: 12px auto 22px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .etiqueta. */
+.etiqueta {
+    /* define el grosor de la letra: bold. */
+    font-weight: bold;
+    /* define la separación entre letras: 2px. */
+    letter-spacing: 2px;
+    /* establece el color del texto: var(--azul). */
+    color: var(--azul);
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .bloque. */
+.bloque {
+    /* establece el fondo del elemento: var(--blanco). */
+    background: var(--blanco);
+    /* define el espacio exterior del elemento: 25px 0. */
+    margin: 25px 0;
+    /* define el espacio interior entre el contenido y el borde: 28px. */
+    padding: 28px;
+    /* redondea las esquinas: 16px. */
+    border-radius: 16px;
+    /* agrega una sombra alrededor del elemento: 0 4px 16px #0c2d4810. */
+    box-shadow: 0 4px 16px #0c2d4810;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .bloque h2. */
+.bloque h2 {
+    /* establece el color del texto: var(--azul). */
+    color: var(--azul);
+    /* define el espacio exterior superior: 0. */
+    margin-top: 0;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .bloque li. */
+.bloque li {
+    /* define el espacio exterior inferior: 8px. */
+    margin-bottom: 8px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* TARJETAS */
+/* Forma parte de la estructura de las reglas CSS. */
+.tarjetas,
+/* Comienza las reglas de estilo para el elemento o clase .galeria. */
+.galeria {
+    /* define cómo se presenta el elemento en el diseño: grid. */
+    display: grid;
+    /* define las columnas de la cuadrícula: repeat(auto-fit, minmax(230px, 1fr)). */
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    /* define el espacio entre elementos: 20px. */
+    gap: 20px;
+    /* define el espacio exterior del elemento: 25px 0. */
+    margin: 25px 0;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .tarjeta. */
+.tarjeta {
+    /* establece el fondo del elemento: var(--blanco). */
+    background: var(--blanco);
+    /* define el espacio interior entre el contenido y el borde: 22px. */
+    padding: 22px;
+    /* define el borde del elemento: 1px solid #dbeafe. */
+    border: 1px solid #dbeafe;
+    /* redondea las esquinas: 16px. */
+    border-radius: 16px;
+    /* agrega una sombra alrededor del elemento: 0 4px 12px #0000000c. */
+    box-shadow: 0 4px 12px #0000000c;
+    /* permite partir palabras largas para evitar desbordamientos: anywhere. */
+    overflow-wrap: anywhere;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .tarjeta h3. */
+.tarjeta h3 {
+    /* establece el color del texto: var(--azul). */
+    color: var(--azul);
+    /* define el espacio exterior superior: 0. */
+    margin-top: 0;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .tarjeta img. */
+.tarjeta img {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* establece la altura del elemento: 190px. */
+    height: 190px;
+    /* ajusta cómo se muestra una imagen dentro de su caja: cover. */
+    object-fit: cover;
+    /* redondea las esquinas: 10px. */
+    border-radius: 10px;
+    /* define cómo se presenta el elemento en el diseño: block. */
+    display: block;
+    /* define el espacio exterior inferior: 15px. */
+    margin-bottom: 15px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* BOTONES */
+/* Comienza las reglas de estilo para el elemento o clase .boton. */
+.boton {
+    /* define cómo se presenta el elemento en el diseño: inline-block. */
+    display: inline-block;
+    /* establece el fondo del elemento: var(--azul). */
+    background: var(--azul);
+    /* establece el color del texto: white. */
+    color: white;
+    /* define el borde del elemento: none. */
+    border: none;
+    /* redondea las esquinas: 10px. */
+    border-radius: 10px;
+    /* define el espacio interior entre el contenido y el borde: 12px 20px. */
+    padding: 12px 20px;
+    /* define el tamaño de la letra: 16px. */
+    font-size: 16px;
+    /* define el grosor de la letra: bold. */
+    font-weight: bold;
+    /* controla la decoración del texto, como el subrayado: none. */
+    text-decoration: none;
+    /* define el aspecto del cursor al pasar por el elemento: pointer. */
+    cursor: pointer;
+    /* define el espacio exterior del elemento: 8px 5px 8px 0. */
+    margin: 8px 5px 8px 0;
+    /* suaviza los cambios visuales entre estados: 0.2s. */
+    transition: 0.2s;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .boton:hover. */
+.boton:hover {
+    /* establece el fondo del elemento: var(--azul-oscuro). */
+    background: var(--azul-oscuro);
+    /* establece el color del texto: white. */
+    color: white;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .boton-secundario. */
+.boton-secundario {
+    /* establece el fondo del elemento: #64748b. */
+    background: #64748b;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .boton-secundario:hover. */
+.boton-secundario:hover {
+    /* establece el fondo del elemento: #475569. */
+    background: #475569;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* CAMPAÑA */
+/* Comienza las reglas de estilo para el elemento o clase .campana. */
+.campana {
+    /* establece el fondo del elemento: linear-gradient(135deg, #dcfce7, #eff6ff). */
+    background: linear-gradient(135deg, #dcfce7, #eff6ff);
+    /* establece el color del borde: #bbf7d0. */
+    border-color: #bbf7d0;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .campana h2. */
+.campana h2 {
+    /* establece el color del texto: #166534. */
+    color: #166534;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* CHATBOT */
+/* Comienza las reglas de estilo para el elemento o clase .chat-caja. */
+.chat-caja {
+    /* establece la altura del elemento: 330px. */
+    height: 330px;
+    /* controla el contenido que sobresale verticalmente: auto. */
+    overflow-y: auto;
+    /* define el espacio interior entre el contenido y el borde: 15px. */
+    padding: 15px;
+    /* define el espacio exterior del elemento: 20px 0. */
+    margin: 20px 0;
+    /* define el borde del elemento: 1px solid #cbd5e1. */
+    border: 1px solid #cbd5e1;
+    /* redondea las esquinas: 12px. */
+    border-radius: 12px;
+    /* establece el fondo del elemento: #f8fafc. */
+    background: #f8fafc;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .mensaje. */
+.mensaje {
+    /* establece el ancho máximo del elemento: 90%. */
+    max-width: 90%;
+    /* define el espacio interior entre el contenido y el borde: 12px 15px. */
+    padding: 12px 15px;
+    /* define el espacio exterior del elemento: 10px 0. */
+    margin: 10px 0;
+    /* redondea las esquinas: 12px. */
+    border-radius: 12px;
+    /* controla cómo se tratan los espacios y saltos de línea: pre-wrap. */
+    white-space: pre-wrap;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .mensaje.bot. */
+.mensaje.bot {
+    /* establece el fondo del elemento: #dbeafe. */
+    background: #dbeafe;
+    /* define el espacio exterior derecho: auto. */
+    margin-right: auto;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .mensaje.usuario. */
+.mensaje.usuario {
+    /* establece el fondo del elemento: #dcfce7. */
+    background: #dcfce7;
+    /* define el espacio exterior izquierdo: auto. */
+    margin-left: auto;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para los elementos label. */
+label {
+    /* define cómo se presenta el elemento en el diseño: block. */
+    display: block;
+    /* define el espacio exterior del elemento: 10px 0. */
+    margin: 10px 0;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para los elementos textarea. */
+textarea {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* controla si el usuario puede cambiar el tamaño del área de texto: vertical. */
+    resize: vertical;
+    /* establece la altura mínima del elemento: 85px. */
+    min-height: 85px;
+    /* define el espacio interior entre el contenido y el borde: 12px. */
+    padding: 12px;
+    /* define el borde del elemento: 1px solid #94a3b8. */
+    border: 1px solid #94a3b8;
+    /* redondea las esquinas: 10px. */
+    border-radius: 10px;
+    /* establece varias propiedades de fuente a la vez: inherit. */
+    font: inherit;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Forma parte de la estructura de las reglas CSS. */
+textarea:focus,
+/* Abre el bloque de estilos para el selector input:focus. */
+input:focus {
+    /* define el contorno visible del elemento: 2px solid #38bdf8. */
+    outline: 2px solid #38bdf8;
+    /* separa el contorno del borde del elemento: 2px. */
+    outline-offset: 2px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .nota. */
+.nota {
+    /* define el tamaño de la letra: 14px. */
+    font-size: 14px;
+    /* establece el color del texto: #475569. */
+    color: #475569;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* CUESTIONARIO */
+/* Comienza las reglas de estilo para el elemento o clase .pregunta. */
+.pregunta {
+    /* define el espacio exterior del elemento: 20px 0. */
+    margin: 20px 0;
+    /* define el espacio interior entre el contenido y el borde: 18px. */
+    padding: 18px;
+    /* define el borde del elemento: 1px solid #bfdbfe. */
+    border: 1px solid #bfdbfe;
+    /* redondea las esquinas: 12px. */
+    border-radius: 12px;
+    /* establece el fondo del elemento: #f8fbff. */
+    background: #f8fbff;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .pregunta legend. */
+.pregunta legend {
+    /* define el espacio interior entre el contenido y el borde: 0 8px. */
+    padding: 0 8px;
+    /* define el grosor de la letra: bold. */
+    font-weight: bold;
+    /* establece el color del texto: var(--azul-oscuro). */
+    color: var(--azul-oscuro);
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .pregunta label. */
+.pregunta label {
+    /* define el espacio interior entre el contenido y el borde: 6px 0. */
+    padding: 6px 0;
+    /* define el aspecto del cursor al pasar por el elemento: pointer. */
+    cursor: pointer;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .pregunta input. */
+.pregunta input {
+    /* define el espacio exterior derecho: 8px. */
+    margin-right: 8px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .resultado. */
+.resultado {
+    /* define el espacio exterior superior: 20px. */
+    margin-top: 20px;
+    /* define el espacio interior entre el contenido y el borde: 18px. */
+    padding: 18px;
+    /* redondea las esquinas: 12px. */
+    border-radius: 12px;
+    /* establece el fondo del elemento: var(--azul-claro). */
+    background: var(--azul-claro);
+    /* define el grosor de la letra: bold. */
+    font-weight: bold;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .resultado:empty. */
+.resultado:empty {
+    /* define cómo se presenta el elemento en el diseño: none. */
+    display: none;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* PIE DE PÁGINA */
+/* Comienza las reglas de estilo para el elemento o clase .pie. */
+.pie {
+    /* establece el fondo del elemento: var(--azul-oscuro). */
+    background: var(--azul-oscuro);
+    /* establece el color del texto: white. */
+    color: white;
+    /* alinea el texto horizontalmente: center. */
+    text-align: center;
+    /* define el espacio interior entre el contenido y el borde: 22px 15px. */
+    padding: 22px 15px;
+    /* define el espacio exterior superior: 40px. */
+    margin-top: 40px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .pie p. */
+.pie p {
+    /* define el espacio exterior del elemento: 5px 0. */
+    margin: 5px 0;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* PANTALLAS PEQUEÑAS */
+/* Activa estas reglas únicamente cuando la pantalla cumple esta condición. */
+@media (max-width: 600px) {
+    /* Comienza las reglas de estilo para el elemento o clase .identidad. */
+    .identidad {
+        /* define la dirección de los elementos flexibles: column. */
+        flex-direction: column;
+        /* alinea el texto horizontalmente: center. */
+        text-align: center;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .navegacion. */
+    .navegacion {
+        /* define el espacio entre elementos: 4px. */
+        gap: 4px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .navegacion a. */
+    .navegacion a {
+        /* define el espacio interior entre el contenido y el borde: 8px 10px. */
+        padding: 8px 10px;
+        /* define el tamaño de la letra: 14px. */
+        font-size: 14px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .contenedor. */
+    .contenedor {
+        /* establece el ancho del elemento: 94%. */
+        width: 94%;
+        /* define el espacio exterior del elemento: 18px auto. */
+        margin: 18px auto;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .bloque. */
+    .bloque {
+        /* define el espacio interior entre el contenido y el borde: 20px. */
+        padding: 20px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .portada. */
+    .portada {
+        /* define el espacio interior entre el contenido y el borde: 35px 18px. */
+        padding: 35px 18px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* TARJETAS DE MÉTODOS ANTICONCEPTIVOS */
+/* Comienza las reglas de estilo para el elemento o clase .metodo. */
+.metodo {
+    /* define el espacio interior entre el contenido y el borde: 18px. */
+    padding: 18px;
+    /* controla el contenido que sobresale del elemento: hidden. */
+    overflow: hidden;
+    /* define cómo se presenta el elemento en el diseño: flex. */
+    display: flex;
+    /* define la dirección de los elementos flexibles: column. */
+    flex-direction: column;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .metodo img. */
+.metodo img {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* establece la altura del elemento: 200px. */
+    height: 200px;
+    /* ajusta cómo se muestra una imagen dentro de su caja: contain. */
+    object-fit: contain;
+    /* establece el color de fondo: #f8fafc. */
+    background-color: #f8fafc;
+    /* redondea las esquinas: 12px. */
+    border-radius: 12px;
+    /* define el espacio exterior inferior: 15px. */
+    margin-bottom: 15px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .metodo h3. */
+.metodo h3 {
+    /* establece el color del texto: #075985. */
+    color: #075985;
+    /* define el espacio exterior del elemento: 5px 0 10px. */
+    margin: 5px 0 10px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .metodo p. */
+.metodo p {
+    /* define la altura de línea y la separación vertical del texto: 1.6. */
+    line-height: 1.6;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Imagen en el encabezado de la página principal */
+/* Comienza las reglas de estilo para el elemento o clase .identidad. */
+.identidad {
+    /* define cómo se presenta el elemento en el diseño: flex. */
+    display: flex;
+    /* alinea los elementos en el eje transversal: center. */
+    align-items: center;
+    /* define el espacio entre elementos: 22px. */
+    gap: 22px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .institucion. */
+.institucion {
+    /* define cómo crece o se reduce el elemento flexible: 1. */
+    flex: 1;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .imagen-encabezado. */
+.imagen-encabezado {
+    /* establece el ancho del elemento: 230px. */
+    width: 230px;
+    /* establece la altura del elemento: 125px. */
+    height: 125px;
+    /* controla cuánto puede reducirse el elemento flexible: 0. */
+    flex-shrink: 0;
+    /* controla el contenido que sobresale del elemento: hidden. */
+    overflow: hidden;
+    /* redondea las esquinas: 12px. */
+    border-radius: 12px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .imagen-encabezado img. */
+.imagen-encabezado img {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* establece la altura del elemento: 100%. */
+    height: 100%;
+    /* ajusta cómo se muestra una imagen dentro de su caja: cover. */
+    object-fit: cover;
+    /* define cómo se presenta el elemento en el diseño: block. */
+    display: block;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Adaptación para celulares */
+/* Activa estas reglas únicamente cuando la pantalla cumple esta condición. */
+@media (max-width: 750px) {
+    /* Comienza las reglas de estilo para el elemento o clase .identidad. */
+    .identidad {
+        /* permite que los elementos flexibles pasen a otra línea: wrap. */
+        flex-wrap: wrap;
+        /* distribuye los elementos en el eje principal: center. */
+        justify-content: center;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .institucion. */
+    .institucion {
+        /* define cómo crece o se reduce el elemento flexible: 1 1 200px. */
+        flex: 1 1 200px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .imagen-encabezado. */
+    .imagen-encabezado {
+        /* establece el ancho del elemento: 100%. */
+        width: 100%;
+        /* establece el ancho máximo del elemento: 350px. */
+        max-width: 350px;
+        /* establece la altura del elemento: 160px. */
+        height: 160px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* ===== CORRECCIÓN DEL CHATBOT ===== */
+
+/* Comienza las reglas de estilo para el elemento o clase .chat-container. */
+.chat-container {
+    /* establece el ancho del elemento: 520px. */
+    width: 520px;
+    /* establece el ancho máximo del elemento: 100%. */
+    max-width: 100%;
+    /* define el espacio exterior del elemento: 25px auto. */
+    margin: 25px auto;
+    /* establece el fondo del elemento: #ffffff. */
+    background: #ffffff;
+    /* redondea las esquinas: 16px. */
+    border-radius: 16px;
+    /* controla el contenido que sobresale del elemento: hidden. */
+    overflow: hidden;
+    /* agrega una sombra alrededor del elemento: 0 5px 20px rgba(0, 0, 0, 0.12). */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    /* define el método de posicionamiento del elemento: relative. */
+    position: relative;
+    /* controla el orden de superposición: 1. */
+    z-index: 1;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .chat-header. */
+.chat-header {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* define el espacio interior entre el contenido y el borde: 18px. */
+    padding: 18px;
+    /* establece el fondo del elemento: #075985. */
+    background: #075985;
+    /* establece el color del texto: white. */
+    color: white;
+    /* alinea el texto horizontalmente: center. */
+    text-align: center;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .chat-header h1. */
+.chat-header h1 {
+    /* define el espacio exterior del elemento: 0 0 8px. */
+    margin: 0 0 8px;
+    /* define el tamaño de la letra: 21px. */
+    font-size: 21px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .chat-header p. */
+.chat-header p {
+    /* define el espacio exterior del elemento: 0. */
+    margin: 0;
+    /* define el tamaño de la letra: 14px. */
+    font-size: 14px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .chat-messages. */
+.chat-messages {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* establece la altura del elemento: 300px. */
+    height: 300px;
+    /* controla el contenido que sobresale verticalmente: auto. */
+    overflow-y: auto;
+    /* define el espacio interior entre el contenido y el borde: 15px. */
+    padding: 15px;
+    /* define cómo se presenta el elemento en el diseño: flex. */
+    display: flex;
+    /* define la dirección de los elementos flexibles: column. */
+    flex-direction: column;
+    /* define el espacio entre elementos: 10px. */
+    gap: 10px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .message. */
+.message {
+    /* establece el ancho máximo del elemento: 92%. */
+    max-width: 92%;
+    /* define el espacio interior entre el contenido y el borde: 12px. */
+    padding: 12px;
+    /* redondea las esquinas: 12px. */
+    border-radius: 12px;
+    /* define la altura de línea y la separación vertical del texto: 1.5. */
+    line-height: 1.5;
+    /* permite partir palabras largas para evitar desbordamientos: anywhere. */
+    overflow-wrap: anywhere;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .bot-message. */
+.bot-message {
+    /* alinea este elemento flexible por separado: flex-start. */
+    align-self: flex-start;
+    /* establece el fondo del elemento: #e0f2fe. */
+    background: #e0f2fe;
+    /* establece el color del texto: #164e63. */
+    color: #164e63;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .user-message. */
+.user-message {
+    /* alinea este elemento flexible por separado: flex-end. */
+    align-self: flex-end;
+    /* establece el fondo del elemento: #075985. */
+    background: #075985;
+    /* establece el color del texto: white. */
+    color: white;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .opciones-titulo. */
+.opciones-titulo {
+    /* define el espacio interior entre el contenido y el borde: 12px 15px 4px. */
+    padding: 12px 15px 4px;
+    /* define el grosor de la letra: bold. */
+    font-weight: bold;
+    /* establece el color del texto: #075985. */
+    color: #075985;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .chat-options. */
+.chat-options {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* establece la altura máxima del elemento: 280px. */
+    max-height: 280px;
+    /* controla el contenido que sobresale verticalmente: auto. */
+    overflow-y: auto;
+    /* define el espacio interior entre el contenido y el borde: 12px. */
+    padding: 12px;
+    /* establece el fondo del elemento: #f8fafc. */
+    background: #f8fafc;
+    /* establece la propiedad border-top: 1px solid #dbeafe. */
+    border-top: 1px solid #dbeafe;
+    /* define cómo se presenta el elemento en el diseño: flex. */
+    display: flex;
+    /* define la dirección de los elementos flexibles: column. */
+    flex-direction: column;
+    /* define el espacio entre elementos: 7px. */
+    gap: 7px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .option-btn. */
+.option-btn {
+    /* define cómo se presenta el elemento en el diseño: block. */
+    display: block;
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* controla cuánto puede reducirse el elemento flexible: 0. */
+    flex-shrink: 0;
+    /* define el espacio interior entre el contenido y el borde: 11px. */
+    padding: 11px;
+    /* define el borde del elemento: 1px solid #0284c7. */
+    border: 1px solid #0284c7;
+    /* redondea las esquinas: 9px. */
+    border-radius: 9px;
+    /* establece el fondo del elemento: white. */
+    background: white;
+    /* establece el color del texto: #075985. */
+    color: #075985;
+    /* alinea el texto horizontalmente: left. */
+    text-align: left;
+    /* define el tamaño de la letra: 14px. */
+    font-size: 14px;
+    /* define la altura de línea y la separación vertical del texto: 1.4. */
+    line-height: 1.4;
+    /* define el aspecto del cursor al pasar por el elemento: pointer. */
+    cursor: pointer;
+    /* controla cómo se tratan los espacios y saltos de línea: normal. */
+    white-space: normal;
+    /* permite partir palabras largas para evitar desbordamientos: anywhere. */
+    overflow-wrap: anywhere;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .option-btn:hover. */
+.option-btn:hover {
+    /* establece el fondo del elemento: #075985. */
+    background: #075985;
+    /* establece el color del texto: white. */
+    color: white;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .chat-footer. */
+.chat-footer {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* define el espacio interior entre el contenido y el borde: 14px. */
+    padding: 14px;
+    /* establece el fondo del elemento: #075985. */
+    background: #075985;
+    /* establece el color del texto: white. */
+    color: white;
+    /* alinea el texto horizontalmente: center. */
+    text-align: center;
+    /* define el tamaño de la letra: 12px. */
+    font-size: 12px;
+    /* define la altura de línea y la separación vertical del texto: 1.7. */
+    line-height: 1.7;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Evitar que el chatbot se salga en pantallas pequeñas */
+/* Activa estas reglas únicamente cuando la pantalla cumple esta condición. */
+@media (max-width: 600px) {
+    /* Comienza las reglas de estilo para el elemento o clase .chat-container. */
+    .chat-container {
+        /* establece el ancho del elemento: 100%. */
+        width: 100%;
+        /* define el espacio exterior del elemento: 15px auto. */
+        margin: 15px auto;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .chat-messages. */
+    .chat-messages {
+        /* establece la altura del elemento: 280px. */
+        height: 280px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .chat-options. */
+    .chat-options {
+        /* establece la altura máxima del elemento: 250px. */
+        max-height: 250px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+
+/* Encabezado principal */
+/* Comienza las reglas de estilo para el elemento o clase .encabezado. */
+.encabezado {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* define el espacio interior entre el contenido y el borde: 25px. */
+    padding: 25px;
+    /* incluye el relleno y el borde dentro del tamaño calculado del elemento: border-box. */
+    box-sizing: border-box;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Distribución del contenido */
+/* Comienza las reglas de estilo para el elemento o clase .identidad. */
+.identidad {
+    /* define cómo se presenta el elemento en el diseño: flex. */
+    display: flex;
+    /* alinea los elementos en el eje transversal: center. */
+    align-items: center;
+    /* distribuye los elementos en el eje principal: space-between. */
+    justify-content: space-between;
+    /* define el espacio entre elementos: 25px. */
+    gap: 25px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Escudo institucional */
+/* Comienza las reglas de estilo para el elemento o clase .escudo. */
+.escudo {
+    /* controla cuánto puede reducirse el elemento flexible: 0. */
+    flex-shrink: 0;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Información del proyecto */
+/* Comienza las reglas de estilo para el elemento o clase .institucion. */
+.institucion {
+    /* define cómo crece o se reduce el elemento flexible: 1. */
+    flex: 1;
+    /* alinea el texto horizontalmente: center. */
+    text-align: center;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Imagen a la derecha y más grande */
+/* Comienza las reglas de estilo para el elemento o clase .imagen-encabezado. */
+.imagen-encabezado {
+    /* controla cuánto puede reducirse el elemento flexible: 0. */
+    flex-shrink: 0;
+    /* establece el ancho del elemento: 300px. */
+    width: 300px;
+    /* establece la altura del elemento: 250px. */
+    height: 250px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .imagen-encabezado img. */
+.imagen-encabezado img {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* establece la altura del elemento: 100%. */
+    height: 100%;
+    /* ajusta cómo se muestra una imagen dentro de su caja: contain. */
+    object-fit: contain;
+    /* define cómo se presenta el elemento en el diseño: block. */
+    display: block;
+    /* redondea las esquinas: 12px. */
+    border-radius: 12px;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Adaptación para celulares */
+/* Activa estas reglas únicamente cuando la pantalla cumple esta condición. */
+@media (max-width: 768px) {
+    /* Comienza las reglas de estilo para el elemento o clase .identidad. */
+    .identidad {
+        /* define la dirección de los elementos flexibles: column. */
+        flex-direction: column;
+        /* alinea el texto horizontalmente: center. */
+        text-align: center;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .imagen-encabezado. */
+    .imagen-encabezado {
+        /* establece el ancho del elemento: 100%. */
+        width: 100%;
+        /* establece el ancho máximo del elemento: 350px. */
+        max-width: 350px;
+        /* establece la altura del elemento: 250px. */
+        height: 250px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .institucion. */
+    .institucion {
+        /* alinea el texto horizontalmente: center. */
+        text-align: center;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+/* Comienza las reglas de estilo para el elemento o clase .imagen-encabezado img. */
+.imagen-encabezado img {
+    /* establece el ancho del elemento: 350px. */
+    width: 350px;
+    /* establece la altura del elemento: 250px. */
+    height: 250px;
+    /* ajusta cómo se muestra una imagen dentro de su caja: contain. */
+    object-fit: contain;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Portada con texto e imagen al lado */
+/* Comienza las reglas de estilo para el elemento o clase .portada. */
+.portada {
+    /* define cómo se presenta el elemento en el diseño: flex. */
+    display: flex;
+    /* alinea los elementos en el eje transversal: center. */
+    align-items: center;
+    /* distribuye los elementos en el eje principal: space-between. */
+    justify-content: space-between;
+    /* define el espacio entre elementos: 30px. */
+    gap: 30px;
+    /* define el espacio interior entre el contenido y el borde: 40px. */
+    padding: 40px;
+    /* incluye el relleno y el borde dentro del tamaño calculado del elemento: border-box. */
+    box-sizing: border-box;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Texto de bienvenida */
+/* Comienza las reglas de estilo para el elemento o clase .contenido-portada. */
+.contenido-portada {
+    /* define cómo crece o se reduce el elemento flexible: 1. */
+    flex: 1;
+    /* alinea el texto horizontalmente: center. */
+    text-align: center;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .contenido-portada h2. */
+.contenido-portada h2 {
+    /* define el tamaño de la letra: 42px. */
+    font-size: 42px;
+    /* establece el color del texto: #063b60. */
+    color: #063b60;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .contenido-portada p. */
+.contenido-portada p {
+    /* define el tamaño de la letra: 16px. */
+    font-size: 16px;
+    /* define la altura de línea y la separación vertical del texto: 1.6. */
+    line-height: 1.6;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Imagen del mismo tamaño visual que el bloque de texto */
+/* Comienza las reglas de estilo para el elemento o clase .imagen-portada. */
+.imagen-portada {
+    /* define cómo crece o se reduce el elemento flexible: 1. */
+    flex: 1;
+    /* establece el ancho mínimo del elemento: 0. */
+    min-width: 0;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Comienza las reglas de estilo para el elemento o clase .imagen-portada img. */
+.imagen-portada img {
+    /* establece el ancho del elemento: 100%. */
+    width: 100%;
+    /* establece la altura del elemento: 300px. */
+    height: 300px;
+    /* ajusta cómo se muestra una imagen dentro de su caja: cover. */
+    object-fit: cover;
+    /* redondea las esquinas: 12px. */
+    border-radius: 12px;
+    /* define cómo se presenta el elemento en el diseño: block. */
+    display: block;
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* Adaptación para celulares */
+/* Activa estas reglas únicamente cuando la pantalla cumple esta condición. */
+@media (max-width: 768px) {
+    /* Comienza las reglas de estilo para el elemento o clase .portada. */
+    .portada {
+        /* define la dirección de los elementos flexibles: column. */
+        flex-direction: column;
+        /* define el espacio interior entre el contenido y el borde: 20px. */
+        padding: 20px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .contenido-portada h2. */
+    .contenido-portada h2 {
+        /* define el tamaño de la letra: 30px. */
+        font-size: 30px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .imagen-portada. */
+    .imagen-portada {
+        /* establece el ancho del elemento: 100%. */
+        width: 100%;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+
+    /* Comienza las reglas de estilo para el elemento o clase .imagen-portada img. */
+    .imagen-portada img {
+        /* establece la altura del elemento: 250px. */
+        height: 250px;
+    /* Cierra el bloque de estilos que comenzó arriba. */
+    }
+/* Cierra el bloque de estilos que comenzó arriba. */
+}
+
+/* ==========================================
+   DISEÑO PROFESIONAL: LOGIN Y REGISTRO
+========================================== */
+
+body:has(.login-principal),
+body:has(.registro-contenedor) {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #082f49, #075985, #38bdf8);
+    background-attachment: fixed;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    text-align: center;
+    padding: 25px 15px;
+    background: rgba(8, 47, 73, .95);
+    color: white;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.encabezado p {
+    margin: 5px 0 0;
+    color: #dbeafe;
+}
+
+/* CONTENEDOR DEL LOGIN */
+
+.login-principal {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 18px;
+}
+
+.login-panel,
+.registro-contenedor {
+    background: white;
+    width: 100%;
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 20px 55px rgba(0,0,0,.22);
+    animation: aparecer .6s ease;
+}
+
+/* TAMAÑOS */
+
+.login-panel {
+    max-width: 440px;
+}
+
+.registro-contenedor {
+    max-width: 680px;
+    margin: 40px auto;
+}
+
+/* ANIMACIÓN */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TÍTULOS */
+
+.login-logo,
+.registro-encabezado {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-logo .icono,
+.registro-encabezado .icono {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    font-size: 43px;
+}
+
+.login-logo h1,
+.registro-encabezado h1 {
+    color: #082f49;
+    font-size: 29px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.login-logo p,
+.registro-encabezado p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ETIQUETAS */
+
+.login-panel label,
+.registro-contenedor label {
+    display: block;
+    color: #123b53;
+    font-weight: 700;
+    margin: 15px 0 7px;
+}
+
+/* CAMPOS */
+
+.login-panel input,
+.registro-contenedor input,
+.registro-contenedor select,
+.login-panel select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #dbe5ee;
+    border-radius: 11px;
+    background: #f8fafc;
+    color: #243447;
+    font-size: 15px;
+    transition: .25s ease;
+    margin-bottom: 12px;
+}
+
+.login-panel input:focus,
+.registro-contenedor input:focus,
+.registro-contenedor select:focus {
+    outline: none;
+    border-color: #0284c7;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(2,132,199,.13);
+}
+
+/* BOTONES */
+
+.btn-entrar,
+.btn-registro {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #075985, #0284c7);
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.btn-entrar:hover,
+.btn-registro:hover {
+    background: linear-gradient(135deg, #082f49, #075985);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(7,89,133,.25);
+}
+
+.btn-entrar:active,
+.btn-registro:active {
+    transform: scale(.98);
+}
+
+/* ENLACES */
+
+.login-enlaces,
+.registro-enlaces {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+}
+
+.login-enlaces a,
+.registro-enlaces a {
+    display: inline-block;
+    color: #0284c7;
+    font-weight: 800;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: .2s;
+}
+
+.login-enlaces a:hover,
+.registro-enlaces a:hover {
+    color: #082f49;
+    text-decoration: underline;
+}
+
+/* SEPARADOR */
+
+.separador {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+/* AVISO DE REGISTRO */
+
+.aviso-rol {
+    background: #eff6ff;
+    border-left: 5px solid #0284c7;
+    color: #164e63;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 18px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* NOTAS */
+
+.nota {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* CAMPOS DINÁMICOS */
+
+.campo-dinamico {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #dbeafe;
+    margin: 15px 0;
+}
+
+/* PIE DE PÁGINA */
+
+body:has(.login-principal) footer,
+body:has(.registro-contenedor) footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    background: rgba(8,47,73,.95);
+    margin-top: 20px;
+}
+
+footer p {
+    margin: 4px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+    .login-panel,
+    .registro-contenedor {
+        padding: 23px 19px;
+        border-radius: 17px;
+    }
+
+    .registro-contenedor {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .login-logo h1,
+    .registro-encabezado h1 {
+        font-size: 25px;
+    }
+
+    .login-principal {
+        padding: 25px 12px;
+    }
+}
+
+/* BOTÓN DE ADMINISTRACIÓN */
+
+.btn-admin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 24px;
+    margin: 10px;
+
+    background: linear-gradient(135deg, #003b73, #0078d7);
+    color: white;
+
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+
+    border-radius: 12px;
+    border: 2px solid transparent;
+
+    box-shadow: 0 5px 12px rgba(0, 80, 160, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.btn-admin:hover {
+    background: white;
+    color: #0056a6;
+    border-color: #0078d7;
+
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 80, 160, 0.3);
+}
+
+.btn-admin:active {
+    transform: scale(0.96);
+}
+
+.btn-admin:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 4px;
+}
+/* Logo para Login y Registro */
+.logo-acceso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto 20px;
+}
+
+.logo-acceso img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #0d477e;
+    background: white;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+.logo-circular {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Ajuste para celulares */
+@media (max-width: 576px) {
+    .logo-circular {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+.navbar {
+    min-height: 100px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.logo-circular {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}

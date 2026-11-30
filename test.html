@@ -1,0 +1,729 @@
+<!-- Declara que el documento utiliza HTML5. -->
+<!DOCTYPE html>
+<!-- Abre el documento HTML e indica el idioma principal de la página. -->
+<html lang="es">
+<!-- Abre la sección de metadatos y recursos de la página. -->
+<head>
+<!-- Define la codificación de caracteres para mostrar correctamente acentos y eñes. -->
+<meta charset="UTF-8">
+<!-- Adapta el ancho de la página al dispositivo, especialmente en móviles. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Define el título que aparece en la pestaña del navegador. -->
+<title>Cuestionario avanzado | EducSex Plantel  Villa Victoria</title>
+<!-- Conecta esta página con la hoja de estilos externa indicada en href. -->
+<link rel="stylesheet" href="estilos.css">
+<!-- Abre el bloque donde se escriben reglas CSS dentro del propio HTML. -->
+<style>
+/* Comentario CSS que explica la finalidad de los estilos. */
+/* Estilos propios del cuestionario */
+/* Abre las reglas CSS del selector `.cuestionario-contenedor` para definir su apariencia. */
+.cuestionario-contenedor {
+/* Define la propiedad CSS `width` para ajustar la apariencia o distribución del elemento. */
+    width: min(100% - 32px, 900px);
+/* Define la propiedad CSS `margin` para ajustar la apariencia o distribución del elemento. */
+    margin: 32px auto;
+/* Cierra el bloque de reglas CSS anterior. */
+}
+/* Abre las reglas CSS del selector `.intro-cuestionario, .pregunta-card, .resultado-card` para definir su apariencia. */
+.intro-cuestionario, .pregunta-card, .resultado-card {
+/* Define la propiedad CSS `background` para ajustar la apariencia o distribución del elemento. */
+    background: #fff;
+/* Define la propiedad CSS `border-radius` para ajustar la apariencia o distribución del elemento. */
+    border-radius: 16px;
+/* Define la propiedad CSS `padding` para ajustar la apariencia o distribución del elemento. */
+    padding: 22px;
+/* Define la propiedad CSS `margin-bottom` para ajustar la apariencia o distribución del elemento. */
+    margin-bottom: 18px;
+/* Define la propiedad CSS `box-shadow` para ajustar la apariencia o distribución del elemento. */
+    box-shadow: 0 5px 18px rgba(15, 55, 80, .09);
+/* Cierra el bloque de reglas CSS anterior. */
+}
+/* Abre las reglas CSS del selector `.intro-cuestionario` para definir su apariencia. */
+.intro-cuestionario {
+/* Define la propiedad CSS `border-top` para ajustar la apariencia o distribución del elemento. */
+    border-top: 6px solid #087cae;
+/* Cierra el bloque de reglas CSS anterior. */
+}
+/* Define la propiedad CSS `.intro-cuestionario h2 { color` para ajustar la apariencia o distribución del elemento. */
+.intro-cuestionario h2 { color: #075985; margin-top: 0; }
+/* Abre las reglas CSS del selector `.etiqueta-dificultad` para definir su apariencia. */
+.etiqueta-dificultad {
+/* Define la propiedad CSS `display` para ajustar la apariencia o distribución del elemento. */
+    display: inline-block;
+/* Define la propiedad CSS `background` para ajustar la apariencia o distribución del elemento. */
+    background: #e0f2fe;
+/* Define la propiedad CSS `color` para ajustar la apariencia o distribución del elemento. */
+    color: #075985;
+/* Define la propiedad CSS `border-radius` para ajustar la apariencia o distribución del elemento. */
+    border-radius: 20px;
+/* Define la propiedad CSS `padding` para ajustar la apariencia o distribución del elemento. */
+    padding: 6px 12px;
+/* Define la propiedad CSS `font-size` para ajustar la apariencia o distribución del elemento. */
+    font-size: .85rem;
+/* Define la propiedad CSS `font-weight` para ajustar la apariencia o distribución del elemento. */
+    font-weight: bold;
+/* Cierra el bloque de reglas CSS anterior. */
+}
+/* Define la propiedad CSS `.progreso-texto { font-weight` para ajustar la apariencia o distribución del elemento. */
+.progreso-texto { font-weight: bold; color: #075985; margin: 16px 0 7px; }
+/* Abre las reglas CSS del selector `.barra-progreso` para definir su apariencia. */
+.barra-progreso {
+/* Define la propiedad CSS `height` para ajustar la apariencia o distribución del elemento. */
+    height: 10px; background: #e2e8f0; border-radius: 20px; overflow: hidden;
+/* Cierra el bloque de reglas CSS anterior. */
+}
+/* Define la propiedad CSS `.barra-progreso div { height` para ajustar la apariencia o distribución del elemento. */
+.barra-progreso div { height: 100%; width: 0; background: #0284c7; transition: width .2s; }
+/* Define la propiedad CSS `.pregunta-card h3 { margin` para ajustar la apariencia o distribución del elemento. */
+.pregunta-card h3 { margin: 0 0 14px; color: #123b53; font-size: 1.08rem; }
+/* Define la propiedad CSS `.opciones-respuesta { display` para ajustar la apariencia o distribución del elemento. */
+.opciones-respuesta { display: grid; gap: 9px; }
+/* Abre las reglas CSS del selector `.opcion` para definir su apariencia. */
+.opcion {
+/* Define la propiedad CSS `display` para ajustar la apariencia o distribución del elemento. */
+    display: flex; align-items: flex-start; gap: 10px;
+/* Define la propiedad CSS `padding` para ajustar la apariencia o distribución del elemento. */
+    padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+/* Define la propiedad CSS `cursor` para ajustar la apariencia o distribución del elemento. */
+    cursor: pointer; line-height: 1.45; background: #fff;
+/* Cierra el bloque de reglas CSS anterior. */
+}
+/* Define la propiedad CSS `.opcion` para ajustar la apariencia o distribución del elemento. */
+.opcion:hover { border-color: #0284c7; background: #f0f9ff; }
+/* Define la propiedad CSS `.opcion input { margin-top` para ajustar la apariencia o distribución del elemento. */
+.opcion input { margin-top: 4px; accent-color: #075985; flex-shrink: 0; }
+/* Define la propiedad CSS `.opcion.correcta { border-color` para ajustar la apariencia o distribución del elemento. */
+.opcion.correcta { border-color: #15803d; background: #f0fdf4; }
+/* Define la propiedad CSS `.opcion.incorrecta { border-color` para ajustar la apariencia o distribución del elemento. */
+.opcion.incorrecta { border-color: #b91c1c; background: #fef2f2; }
+/* Define la propiedad CSS `.explicacion { display` para ajustar la apariencia o distribución del elemento. */
+.explicacion { display: none; margin-top: 12px; padding: 12px; border-radius: 9px; line-height: 1.5; }
+/* Define la propiedad CSS `.explicacion.visible { display` para ajustar la apariencia o distribución del elemento. */
+.explicacion.visible { display: block; }
+/* Define la propiedad CSS `.explicacion.correcta { background` para ajustar la apariencia o distribución del elemento. */
+.explicacion.correcta { background: #f0fdf4; color: #166534; }
+/* Define la propiedad CSS `.explicacion.incorrecta { background` para ajustar la apariencia o distribución del elemento. */
+.explicacion.incorrecta { background: #fff7ed; color: #9a3412; }
+/* Define la propiedad CSS `.botones-cuestionario { display` para ajustar la apariencia o distribución del elemento. */
+.botones-cuestionario { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+/* Abre las reglas CSS del selector `.boton-cuestionario` para definir su apariencia. */
+.boton-cuestionario {
+/* Define la propiedad CSS `border` para ajustar la apariencia o distribución del elemento. */
+    border: 0; border-radius: 9px; padding: 12px 18px; cursor: pointer;
+/* Define la propiedad CSS `font-weight` para ajustar la apariencia o distribución del elemento. */
+    font-weight: bold; font-size: 1rem; background: #075985; color: white;
+/* Cierra el bloque de reglas CSS anterior. */
+}
+/* Define la propiedad CSS `.boton-cuestionario.secundario { background` para ajustar la apariencia o distribución del elemento. */
+.boton-cuestionario.secundario { background: #e2e8f0; color: #123b53; }
+/* Define la propiedad CSS `.boton-cuestionario` para ajustar la apariencia o distribución del elemento. */
+.boton-cuestionario:disabled { opacity: .55; cursor: not-allowed; }
+/* Define la propiedad CSS `.resultado-card { display` para ajustar la apariencia o distribución del elemento. */
+.resultado-card { display: none; border-left: 6px solid #0284c7; }
+/* Define la propiedad CSS `.resultado-card.visible { display` para ajustar la apariencia o distribución del elemento. */
+.resultado-card.visible { display: block; }
+/* Define la propiedad CSS `.resultado-card h2 { color` para ajustar la apariencia o distribución del elemento. */
+.resultado-card h2 { color: #075985; }
+/* Define la propiedad CSS `.puntaje-grande { font-size` para ajustar la apariencia o distribución del elemento. */
+.puntaje-grande { font-size: 2rem; font-weight: bold; color: #075985; }
+/* Define la propiedad CSS `.nota-educativa { font-size` para ajustar la apariencia o distribución del elemento. */
+.nota-educativa { font-size: .92rem; color: #475569; line-height: 1.6; }
+/* Inicia una regla adaptable para cambiar los estilos según el ancho de la pantalla. */
+@media (max-width: 600px) {
+/* Define la propiedad CSS `.cuestionario-contenedor { width` para ajustar la apariencia o distribución del elemento. */
+    .cuestionario-contenedor { width: min(100% - 20px, 900px); margin: 18px auto; }
+/* Define la propiedad CSS `.intro-cuestionario, .pregunta-card, .resultado-card { padding` para ajustar la apariencia o distribución del elemento. */
+    .intro-cuestionario, .pregunta-card, .resultado-card { padding: 16px; }
+/* Cierra el bloque de reglas CSS anterior. */
+}
+/* Cierra la sección de CSS incrustada en el HTML. */
+</style>
+<!-- Cierra la sección head. -->
+</head>
+<!-- Abre el cuerpo visible de la página. -->
+<body>
+<!-- Abre la sección de metadatos y recursos de la página. -->
+<header class="encabezado">
+<!-- Abre un contenedor genérico que agrupa elementos. -->
+    <div class="identidad">
+<!-- Abre un contenedor genérico que agrupa elementos. -->
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold"
+   href="inicio.html">
+
+    <img src="logo.png"
+         
+         class="logo-circular">
+
+    
+
+</a>
+<!-- Abre un contenedor genérico que agrupa elementos. -->
+        <div class="institucion">
+            
+<!-- Muestra el encabezado principal de la página. -->
+            <h1>Cuestionario avanzado | EducSex Plantel  Villa Victoria</h1>
+<!-- Abre un párrafo de texto. -->
+            <p>Grupo 503 · Prevención del embarazo adolescente</p>
+<!-- Cierra un contenedor div. -->
+        </div>
+<!-- Cierra un contenedor div. -->
+    </div>
+<!-- Cierra la sección head. -->
+</header>
+
+<!-- Abre el área de navegación con enlaces del sitio. -->
+<nav class="navegacion" aria-label="Menú principal">
+<!-- Crea un enlace; href indica la página a la que lleva. -->
+    <a href="inicio.html">Inicio</a>
+<!-- Crea un enlace; href indica la página a la que lleva. -->
+    <a href="que-es.html">¿Qué es?</a>
+<!-- Crea un enlace; href indica la página a la que lleva. -->
+    <a href="metodos.html">Métodos Anticonseptivos</a>
+<!-- Crea un enlace; href indica la página a la que lleva. -->
+    <a href="campana.html">Campaña</a>
+<!-- Crea un enlace; href indica la página a la que lleva. -->
+    <a href="galeria.html">Galería</a>
+<!-- Crea un enlace; href indica la página a la que lleva. -->
+    <a href="chatbot.html">Chatbot</a>
+<!-- Crea un enlace; href indica la página a la que lleva. -->
+    <a class="activo" href="test.html">Cuestionario</a>
+<!-- Cierra el área de navegación. -->
+</nav>
+
+<!-- Abre el contenido principal de esta página. -->
+<main class="cuestionario-contenedor">
+<!-- Abre una sección temática de contenido. -->
+    <section class="intro-cuestionario">
+<!-- Abre un contenedor en línea para texto o elementos pequeños. -->
+        <span class="etiqueta-dificultad">Nivel intermedio-avanzado</span>
+<!-- Muestra un encabezado de segundo nivel. -->
+        <h2>Cuestionario sobre el embarazo adolescente</h2>
+<!-- Abre un párrafo de texto. -->
+        <p>Responde 20 preguntas que requieren aplicar conocimientos a situaciones reales. Lee con atención y selecciona una respuesta por pregunta.</p>
+<!-- Abre un párrafo de texto. -->
+        <p class="nota-educativa">Al finalizar podrás revisar tu puntuación y leer la explicación de cada respuesta. Este cuestionario es educativo y no sustituye la orientación de personal de salud.</p>
+<!-- Abre un contenedor genérico que agrupa elementos. -->
+        <div class="progreso-texto" id="progresoTexto">Preguntas contestadas: 0 de 20</div>
+<!-- Abre un contenedor genérico que agrupa elementos. -->
+        <div class="barra-progreso" aria-label="Progreso del cuestionario"><div id="barraProgreso"></div></div>
+<!-- Cierra la sección actual. -->
+    </section>
+
+<!-- Abre el formulario que contiene las preguntas y los controles. -->
+    <form id="formQuiz">
+<!-- Abre un contenedor genérico que agrupa elementos. -->
+        <div id="listaPreguntas"></div>
+<!-- Abre un contenedor genérico que agrupa elementos. -->
+        <div class="botones-cuestionario">
+<!-- Crea un botón; sus atributos determinan su estilo y comportamiento. -->
+            <button class="boton-cuestionario" type="submit">Calificar cuestionario</button>
+<!-- Crea un botón; sus atributos determinan su estilo y comportamiento. -->
+            <button class="boton-cuestionario secundario" type="button" id="reiniciar">Volver a intentarlo</button>
+<!-- Cierra un contenedor div. -->
+        </div>
+<!-- Cierra el formulario. -->
+    </form>
+
+<!-- Abre una sección temática de contenido. -->
+    <section class="resultado-card" id="resultado" aria-live="polite">
+<!-- Muestra un encabezado de segundo nivel. -->
+        <h2>Resultado del cuestionario</h2>
+<!-- Abre un párrafo de texto. -->
+        <p class="puntaje-grande" id="puntaje"></p>
+<!-- Abre un párrafo de texto. -->
+        <p id="mensajeResultado"></p>
+<!-- Abre un párrafo de texto. -->
+        <p class="nota-educativa">Si una pregunta te generó dudas, revisa su explicación y consulta fuentes oficiales de salud o a personal profesional.</p>
+<!-- Cierra la sección actual. -->
+    </section>
+<!-- Cierra el contenido principal. -->
+</main>
+
+<!-- Abre el pie de página. -->
+<footer class="pie">
+<!-- Abre un párrafo de texto. -->
+    <p>EducSex Villa Victoria | Grupo 503</p>
+<!-- Cierra el pie de página. -->
+</footer>
+
+<!-- Abre el bloque de JavaScript que añade el comportamiento interactivo. -->
+<script>
+// Declara el arreglo que contiene las 20 preguntas, sus opciones, la respuesta correcta y la explicación.
+const preguntas = [
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"1. Una estudiante cree que no puede quedar embarazada porque sus periodos menstruales son irregulares. ¿Cuál es la explicación más correcta?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["La irregularidad impide que ocurra la ovulación.","La ovulación puede ocurrir aunque el ciclo sea irregular.","Solo existe riesgo durante un ciclo de 28 días.","La menstruación irregular siempre indica infertilidad."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:1,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Los ciclos irregulares no impiden necesariamente la ovulación. Como el momento de la ovulación puede variar, la irregularidad no es un método para prevenir el embarazo."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"2. Una pareja utiliza píldoras anticonceptivas, pero quiere reducir también el riesgo de infecciones de transmisión sexual. ¿Qué conclusión es correcta?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Las píldoras previenen embarazos e ITS por igual.","Cambiar la hora de la píldora previene las ITS.","El preservativo ayuda a reducir el riesgo de muchas ITS; las píldoras no ofrecen esa protección.","Ningún método puede reducir el riesgo de ITS."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:2,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Las píldoras son anticonceptivos para prevenir embarazos, pero no protegen contra las ITS. El preservativo, usado correctamente, reduce el riesgo de muchas infecciones."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"3. Una adolescente obtiene una prueba de embarazo positiva. ¿Cuál es el siguiente paso más apropiado?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Esperar varios meses antes de consultar.","Tomar medicamentos recomendados por amistades.","Buscar atención de salud para confirmar el embarazo y recibir orientación sobre opciones y cuidados.","Concluir que la prueba indica exactamente cuántas semanas tiene."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:2,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Una prueba positiva debe acompañarse de atención sanitaria para confirmar la situación, estimar el tiempo de embarazo y recibir orientación individualizada y respetuosa."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"4. ¿Cuál de estas acciones es un ejemplo de prevención que aborda más de un factor del embarazo adolescente?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Entregar información solo una vez y no responder dudas.","Combinar educación sexual integral, acceso a anticonceptivos y servicios de orientación sin discriminación.","Culpar únicamente a la adolescente.","Prohibir hablar de sexualidad en la escuela."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:1,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"La prevención suele ser más útil cuando combina información, acceso a servicios y apoyo. Culpar o silenciar a los adolescentes puede impedir que soliciten ayuda."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"5. ¿Qué afirmación describe mejor la relación entre embarazo adolescente y continuidad escolar?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Todo embarazo obliga a abandonar la escuela.","El embarazo nunca cambia la asistencia escolar.","Puede crear dificultades, pero el apoyo y las medidas escolares pueden ayudar a continuar los estudios.","La continuidad escolar depende exclusivamente de las calificaciones."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:2,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Las consecuencias educativas no son iguales para todas las personas. Apoyos familiares, comunitarios y escolares pueden ayudar a compatibilizar la educación con las nuevas necesidades."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"6. Una amiga embarazada teme contarle a su familia. ¿Cuál es una forma de apoyarla?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Difundir la noticia para que todos puedan ayudar.","Presionarla para tomar una decisión específica.","Escucharla, respetar su privacidad y ayudarla a encontrar una persona de confianza o atención profesional.","Prometerle que no necesitará atención médica."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:2,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Escuchar sin juzgar y respetar la privacidad favorece que la persona busque apoyo seguro. No se debe presionar ni sustituir la orientación profesional."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"7. ¿Por qué la atención prenatal es importante incluso si la adolescente se siente bien?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Porque algunas complicaciones pueden no causar síntomas evidentes al principio.","Porque garantiza que no habrá ninguna complicación.","Porque reemplaza todas las decisiones de la persona embarazada.","Porque solo sirve durante el último mes."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:0,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"La atención prenatal permite evaluar la salud, vigilar el desarrollo y detectar algunos problemas que no siempre producen señales evidentes. No elimina todos los riesgos."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"8. ¿Cuál es la interpretación más precisa de que la pobreza se relacione con el embarazo adolescente?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["La pobreza causa inevitablemente un embarazo.","Las dificultades económicas pueden limitar el acceso a información y servicios, pero no determinan el resultado de cada persona.","El embarazo adolescente ocurre solo en hogares pobres.","La situación económica no tiene relación con el acceso a salud."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:1,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"La relación es compleja. Las desigualdades pueden crear barreras de acceso, pero no permiten predecir lo que ocurrirá con una persona concreta."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"9. Después de una relación sexual sin protección, una persona pregunta por anticoncepción de emergencia. ¿Qué orientación general es más adecuada?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["No existe ninguna opción después de la relación.","Debe buscar orientación sanitaria cuanto antes, porque las opciones dependen del método y del tiempo transcurrido.","Debe esperar hasta la siguiente menstruación para preguntar.","La anticoncepción de emergencia protege también contra todas las ITS."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:1,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"La anticoncepción de emergencia puede reducir la posibilidad de embarazo y suele ser más útil cuanto antes se utiliza. No protege contra las ITS; el servicio de salud puede explicar las opciones disponibles."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"10. ¿Qué diferencia importante existe entre prevenir un embarazo y atender un embarazo ya confirmado?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Son exactamente la misma intervención.","La prevención busca evitar un embarazo; la atención prenatal vigila la salud durante un embarazo confirmado.","La atención prenatal se usa para prevenir todas las ITS.","La prevención solo consiste en hablar con la familia."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:1,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Son objetivos diferentes: la prevención incluye educación y anticoncepción; la atención prenatal proporciona seguimiento médico cuando ya existe un embarazo."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"11. Un estudiante dice que usar dos métodos hormonales juntos siempre duplica la eficacia y es recomendable sin consultar. ¿Qué respuesta es más segura?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Es correcto en todos los casos.","La combinación siempre elimina cualquier riesgo.","La elección o combinación de métodos debe revisarse con personal de salud; no se debe asumir que combinar métodos hormonales es necesario o adecuado.","Los métodos hormonales no tienen instrucciones de uso."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:2,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"La elección depende del método, las necesidades y los antecedentes de salud. Personal capacitado puede explicar qué combinación es apropiada y cómo usarla correctamente."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"12. ¿Cuál de estas situaciones refleja consentimiento válido?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Aceptar porque la pareja amenaza con terminar la relación.","No decir nada por miedo a la reacción de la otra persona.","Aceptar libremente, sin presión, y poder cambiar de opinión.","Aceptar porque ya se había aceptado en otra ocasión."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:2,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"El consentimiento debe ser libre y voluntario. La presión, las amenazas o una aceptación pasada no sustituyen el consentimiento actual."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"13. ¿Por qué un testimonio en redes sociales no basta para decidir qué método anticonceptivo usar?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Porque las experiencias personales no pueden compartirse.","Porque la eficacia, los efectos y la idoneidad pueden variar; conviene contrastar con fuentes confiables y orientación sanitaria.","Porque todos los métodos funcionan igual para todas las personas.","Porque la información médica nunca cambia."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:1,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Una experiencia individual no representa necesariamente a todas las personas. Las fuentes sanitarias y el personal profesional pueden ofrecer información más completa y adaptada."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"14. ¿Qué afirmación sobre las señales de embarazo es más rigurosa?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Las náuseas por sí solas confirman un embarazo.","La ausencia de síntomas descarta un embarazo.","Los síntomas pueden sugerir embarazo, pero no lo confirman ni lo descartan por sí solos; una prueba y orientación sanitaria ayudan.","Todas las personas presentan exactamente los mismos síntomas."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:2,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Los síntomas varían y pueden tener otras causas. Las pruebas de embarazo y la consulta sanitaria son más adecuadas para aclarar la situación."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"15. ¿Cuál es un ejemplo de barrera estructural para prevenir el embarazo adolescente?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Una persona decide buscar información confiable.","Una clínica no ofrece servicios accesibles o confidenciales para jóvenes.","Un estudiante compara fuentes oficiales.","Una familia escucha las dudas sin juzgar."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:1,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Una barrera estructural se relaciona con la forma en que funcionan los servicios o sistemas, por ejemplo, cuando la atención no es accesible para adolescentes."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"16. ¿Por qué es incorrecto afirmar que el preservativo elimina por completo todo riesgo de ITS?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Porque reduce el riesgo de muchas ITS, pero no garantiza protección absoluta frente a todas las infecciones o situaciones.","Porque solo sirve para prevenir el embarazo.","Porque no puede utilizarse como método de barrera.","Porque todas las ITS se transmiten por el aire."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:0,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"El uso correcto del preservativo reduce el riesgo de muchas ITS, pero la protección no es absoluta para todas las infecciones, especialmente aquellas que pueden transmitirse por zonas no cubiertas."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"17. ¿Qué enfoque evita culpabilizar a una adolescente embarazada y facilita el acceso a ayuda?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Avergonzarla para que otras personas aprendan.","Negarle información hasta que explique sus decisiones.","Ofrecer información clara, atención respetuosa, apoyo y protección contra la discriminación.","Publicar su situación como advertencia."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:2,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"La atención respetuosa y sin discriminación favorece la búsqueda de servicios y protege la dignidad y privacidad de la persona."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"18. ¿Qué se debe hacer si una adolescente embarazada presenta dolor intenso, sangrado abundante o desmayo?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Esperar a que desaparezca sin avisar a nadie.","Buscar atención médica urgente o llamar a los servicios de emergencia locales.","Consultar únicamente en redes sociales.","Tomar un medicamento elegido por una amistad."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:1,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"El dolor intenso, el sangrado abundante o el desmayo durante un posible embarazo pueden ser señales de urgencia. Se necesita evaluación médica inmediata."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"19. ¿Cuál es la mejor forma de evaluar una afirmación sobre embarazo adolescente encontrada en internet?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Compartirla si tiene muchas reacciones.","Confiar solo si aparece en un video corto.","Verificar si proviene de una institución sanitaria confiable, revisar la fecha y contrastar la información.","Aceptar la primera respuesta del buscador."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:2,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Revisar la fuente, la fecha y la concordancia con otras fuentes confiables ayuda a distinguir información fundamentada de mitos o afirmaciones engañosas."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+},
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+{
+// Guarda el enunciado de esta pregunta del cuestionario.
+q:"20. Una campaña escolar quiere prevenir embarazos adolescentes y apoyar a quienes ya están embarazadas. ¿Qué estrategia es más completa?",
+// Guarda las opciones posibles de respuesta para esta pregunta.
+o:["Centrarse solo en advertencias y castigos.","Combinar educación sexual, acceso a servicios, información anticonceptiva, apoyo emocional y continuidad escolar sin discriminación.","Hablar únicamente con estudiantes que ya son madres.","Evitar mencionar los servicios locales."],
+// Indica el índice de la opción correcta; el conteo comienza en cero.
+a:1,
+// Guarda la explicación educativa que se mostrará al calificar esta pregunta.
+e:"Una estrategia integral incluye prevención, acceso a atención y apoyo a quienes ya viven un embarazo. La información y el respeto son más útiles que la estigmatización."
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+}
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+];
+
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+const lista = document.getElementById("listaPreguntas");
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+const form = document.getElementById("formQuiz");
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+const progresoTexto = document.getElementById("progresoTexto");
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+const barraProgreso = document.getElementById("barraProgreso");
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+const resultado = document.getElementById("resultado");
+// Actualiza la variable que indica si el cuestionario ya fue calificado.
+let calificado = false;
+
+// Declara la función que construye las tarjetas y opciones del cuestionario dinámicamente.
+function crearCuestionario() {
+// Lee o reemplaza el contenido HTML interno del elemento.
+    lista.innerHTML = "";
+// Recorre cada elemento de una colección y ejecuta la función indicada.
+    preguntas.forEach((pregunta, i) => {
+// Crea un nuevo elemento HTML desde JavaScript.
+        const tarjeta = document.createElement("section");
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+        tarjeta.className = "pregunta-card";
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+        tarjeta.id = "pregunta-" + i;
+
+// Crea un nuevo elemento HTML desde JavaScript.
+        const titulo = document.createElement("h3");
+// Lee o cambia el texto visible del elemento HTML.
+        titulo.textContent = pregunta.q;
+// Agrega un elemento dentro de otro como hijo.
+        tarjeta.appendChild(titulo);
+
+// Crea un nuevo elemento HTML desde JavaScript.
+        const opciones = document.createElement("div");
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+        opciones.className = "opciones-respuesta";
+
+// Recorre cada elemento de una colección y ejecuta la función indicada.
+        pregunta.o.forEach((texto, j) => {
+// Crea un nuevo elemento HTML desde JavaScript.
+            const label = document.createElement("label");
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+            label.className = "opcion";
+// Crea un nuevo elemento HTML desde JavaScript.
+            const radio = document.createElement("input");
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+            radio.type = "radio";
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+            radio.name = "p" + i;
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+            radio.value = j;
+// Registra una función que se ejecutará cuando cambie la opción seleccionada.
+            radio.addEventListener("change", actualizarProgreso);
+
+// Crea un nuevo elemento HTML desde JavaScript.
+            const span = document.createElement("span");
+// Lee o cambia el texto visible del elemento HTML.
+            span.textContent = texto;
+// Agrega un elemento dentro de otro como hijo.
+            label.appendChild(radio);
+// Agrega un elemento dentro de otro como hijo.
+            label.appendChild(span);
+// Agrega un elemento dentro de otro como hijo.
+            opciones.appendChild(label);
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+        });
+
+// Agrega un elemento dentro de otro como hijo.
+        tarjeta.appendChild(opciones);
+// Crea un nuevo elemento HTML desde JavaScript.
+        const explicacion = document.createElement("div");
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+        explicacion.className = "explicacion";
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+        explicacion.id = "explicacion-" + i;
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+        explicacion.setAttribute("aria-live", "polite");
+// Agrega un elemento dentro de otro como hijo.
+        tarjeta.appendChild(explicacion);
+// Agrega un elemento dentro de otro como hijo.
+        lista.appendChild(tarjeta);
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+    });
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+    actualizarProgreso();
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+}
+
+// Declara la función que cuenta las preguntas contestadas y actualiza la barra de progreso.
+function actualizarProgreso() {
+// Recorre los elementos y combina sus valores para obtener un único resultado, aquí el total contestado.
+    const contestadas = preguntas.reduce((total, _, i) =>
+// Busca dentro del elemento el primer descendiente que coincide con el selector CSS.
+        total + (form.querySelector('input[name="p' + i + '"]:checked') ? 1 : 0), 0);
+// Lee o cambia el texto visible del elemento HTML.
+    progresoTexto.textContent = "Preguntas contestadas: " + contestadas + " de " + preguntas.length;
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+    barraProgreso.style.width = (contestadas / preguntas.length * 100) + "%";
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+}
+
+// Registra una función que se ejecutará cuando se envíe el formulario.
+form.addEventListener("submit", function(event) {
+// Evita la acción predeterminada del navegador, como recargar la página al enviar el formulario.
+    event.preventDefault();
+// Declara una variable cuyo valor podrá cambiar durante la ejecución.
+    let puntos = 0;
+// Declara una variable cuyo valor podrá cambiar durante la ejecución.
+    let sinContestar = 0;
+
+// Recorre cada elemento de una colección y ejecuta la función indicada.
+    preguntas.forEach((pregunta, i) => {
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+        const tarjeta = document.getElementById("pregunta-" + i);
+// Selecciona todos los elementos que coinciden con el selector CSS indicado.
+        const opciones = tarjeta.querySelectorAll(".opcion");
+// Busca dentro del elemento el primer descendiente que coincide con el selector CSS.
+        const seleccion = form.querySelector('input[name="p' + i + '"]:checked');
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+        const explicacion = document.getElementById("explicacion-" + i);
+
+// Recorre cada elemento de una colección y ejecuta la función indicada.
+        opciones.forEach((opcion, j) => {
+// Añade, quita o consulta clases CSS del elemento para cambiar su apariencia.
+            opcion.classList.remove("correcta", "incorrecta");
+// Añade, quita o consulta clases CSS del elemento para cambiar su apariencia.
+            if (j === pregunta.a) opcion.classList.add("correcta");
+// Comprueba una condición y ejecuta el bloque correspondiente si se cumple.
+            if (seleccion && Number(seleccion.value) === j && j !== pregunta.a) {
+// Añade, quita o consulta clases CSS del elemento para cambiar su apariencia.
+                opcion.classList.add("incorrecta");
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+            }
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+        });
+
+// Añade, quita o consulta clases CSS del elemento para cambiar su apariencia.
+        explicacion.classList.add("visible");
+// Comprueba una condición y ejecuta el bloque correspondiente si se cumple.
+        if (!seleccion) {
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+            sinContestar++;
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+            explicacion.className = "explicacion visible incorrecta";
+// Lee o cambia el texto visible del elemento HTML.
+            explicacion.textContent = "Sin responder. " + pregunta.e;
+// Cierra el bloque, arreglo o llamada abierta anteriormente.
+        } else if (Number(seleccion.value) === pregunta.a) {
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+            puntos++;
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+            explicacion.className = "explicacion visible correcta";
+// Lee o cambia el texto visible del elemento HTML.
+            explicacion.textContent = "Respuesta correcta. " + pregunta.e;
+// Cierra el bloque, arreglo o llamada abierta anteriormente.
+        } else {
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+            explicacion.className = "explicacion visible incorrecta";
+// Lee o cambia el texto visible del elemento HTML.
+            explicacion.textContent = "Respuesta incorrecta. " + pregunta.e;
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+        }
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+    });
+
+// Redondea el valor numérico al entero más cercano.
+    const porcentaje = Math.round(puntos / preguntas.length * 100);
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+    document.getElementById("puntaje").textContent =
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+        puntos + " de " + preguntas.length + " puntos (" + porcentaje + "%)";
+// Declara una variable cuyo valor podrá cambiar durante la ejecución.
+    let mensaje = "";
+// Comprueba una condición y ejecuta el bloque correspondiente si se cumple.
+    if (porcentaje >= 90) mensaje = "¡Excelente dominio! Comprendes muy bien los factores, la prevención y la importancia del apoyo.";
+// Define qué hacer cuando la condición anterior no se cumple.
+    else if (porcentaje >= 75) mensaje = "¡Buen trabajo! Revisa las explicaciones de las preguntas que fallaste para reforzar tus conocimientos.";
+// Define qué hacer cuando la condición anterior no se cumple.
+    else if (porcentaje >= 50) mensaje = "Vas avanzando. Repasa las explicaciones y vuelve a intentarlo para fortalecer lo aprendido.";
+// Define qué hacer cuando la condición anterior no se cumple.
+    else mensaje = "Este cuestionario es una oportunidad para aprender. Lee las explicaciones y vuelve a intentarlo con calma.";
+// Comprueba una condición y ejecuta el bloque correspondiente si se cumple.
+    if (sinContestar > 0) mensaje += " Dejaste " + sinContestar + " pregunta(s) sin responder.";
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+    document.getElementById("mensajeResultado").textContent = mensaje;
+// Añade, quita o consulta clases CSS del elemento para cambiar su apariencia.
+    resultado.classList.add("visible");
+// Desplaza la página hasta el elemento indicado para mostrarlo al usuario.
+    resultado.scrollIntoView({behavior: "smooth", block: "start"});
+// Actualiza la variable que indica si el cuestionario ya fue calificado.
+    calificado = true;
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+});
+
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+document.getElementById("reiniciar").addEventListener("click", function() {
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+    form.reset();
+// Añade, quita o consulta clases CSS del elemento para cambiar su apariencia.
+    resultado.classList.remove("visible");
+// Recorre cada elemento de una colección y ejecuta la función indicada.
+    preguntas.forEach((_, i) => {
+// Busca en el documento HTML el elemento que tiene el identificador indicado.
+        const explicacion = document.getElementById("explicacion-" + i);
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+        explicacion.className = "explicacion";
+// Lee o cambia el texto visible del elemento HTML.
+        explicacion.textContent = "";
+// Selecciona todos los elementos que coinciden con el selector CSS indicado.
+        document.querySelectorAll("#pregunta-" + i + " .opcion").forEach(op => {
+// Añade, quita o consulta clases CSS del elemento para cambiar su apariencia.
+            op.classList.remove("correcta", "incorrecta");
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+        });
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+    });
+// Actualiza la variable que indica si el cuestionario ya fue calificado.
+    calificado = false;
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+    actualizarProgreso();
+// Desplaza la ventana del navegador a la posición indicada.
+    window.scrollTo({top: 0, behavior: "smooth"});
+// Abre o cierra un bloque, objeto, arreglo o llamada de función según el contexto.
+});
+
+// Ejecuta esta instrucción; el punto y coma marca el final de la sentencia.
+crearCuestionario();
+// Cierra el bloque de JavaScript incrustado en el documento HTML.
+</script>
+<!-- Cierra el cuerpo visible de la página. -->
+</body>
+<!-- Cierra el documento HTML. -->
+</html>

@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administración | EducSex</title>
+
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="admin-header">
+        <div>
+            <h1>Panel de Administración</h1>
+            <p>EducSex CECyTEM Plantel Villa Victoria</p>
+        </div>
+
+        <button id="cerrarSesion" class="btn-salir">
+            Cerrar sesión
+        </button>
+    </header>
+
+    <main class="admin-contenido">
+
+        <!-- BIENVENIDA -->
+        <section class="admin-bienvenida">
+            <h2>Bienvenido al panel administrativo</h2>
+
+            <p id="nombreAdministrador"></p>
+
+            <p>
+                Desde aquí puedes administrar los registros
+                de la plataforma.
+            </p>
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section class="admin-estadisticas">
+
+            <div class="estadistica">
+                <h3 id="totalUsuarios">0</h3>
+                <p>Usuarios registrados</p>
+            </div>
+
+            <div class="estadistica">
+                <h3 id="totalDocentes">0</h3>
+                <p>Docentes</p>
+            </div>
+
+            <div class="estadistica">
+                <h3 id="totalAdministrativos">0</h3>
+                <p>Personal administrativo</p>
+            </div>
+
+           
+
+        </section>
+
+        <!-- SOLICITUDES -->
+        
+        <!-- USUARIOS -->
+        <section class="admin-tabla">
+
+            <div class="tabla-encabezado">
+                <div>
+                    <h2>Registros de usuarios</h2>
+
+                    <p>
+                        Consulta y modifica las cuentas registradas.
+                    </p>
+                </div>
+
+                <input
+                    type="search"
+                    id="buscarUsuario"
+                    placeholder="Buscar usuario..."
+                >
+            </div>
+
+            <div class="tabla-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Apodo</th>
+                            <th>Correo</th>
+                            <th>Tipo de cuenta</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaUsuarios"></tbody>
+                </table>
+            </div>
+
+            <p id="mensajeVacio" class="mensaje-vacio">
+                No hay registros para mostrar.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- CONEXIÓN CON SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <!-- FUNCIONES DEL PANEL -->
+    <script src="admin.js"></script>
+
+</body>
+</html>
