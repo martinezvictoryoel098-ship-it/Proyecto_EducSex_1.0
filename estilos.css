@@ -1603,3 +1603,32 @@ footer p {
     object-fit: cover;
     flex-shrink: 0;
 }
+
+.recursos-educacion {
+    padding: 25px;
+    text-align: center;
+}
+
+.recurso {
+    background: #f5e8f5;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 12px;
+}
+
+.recurso h3 {
+    color: #8e368e;
+}
+
+.recurso a {
+    display: inline-block;
+    background: #92278f;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.recurso a:hover {
+    background: #651b65;
+}
